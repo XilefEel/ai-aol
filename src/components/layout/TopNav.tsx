@@ -30,11 +30,15 @@ function Logo() {
 }
 
 // Add each link here as its route is built (matches, post, listings, impact).
-const NAV: { to: "/" | "/matches" | "/post" | "/listings"; label: string }[] = [
+const NAV: {
+  to: "/" | "/matches" | "/post" | "/listings" | "/impact";
+  label: string;
+}[] = [
   { to: "/", label: "Home" },
   { to: "/matches", label: "Matches" },
   { to: "/post", label: "Post a listing" },
   { to: "/listings", label: "My listings" },
+  { to: "/impact", label: "Impact" },
 ];
 
 export function TopNav({ signedIn }: { signedIn: boolean }) {

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as ListingsRouteImport } from './routes/listings'
 import { Route as PostRouteImport } from './routes/post'
 import { Route as SigninRouteImport } from './routes/signin'
@@ -19,6 +20,11 @@ import { Route as MatchesListingIdRouteImport } from './routes/matches.$listingI
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImpactRoute = ImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListingsRoute = ListingsRouteImport.update({
@@ -49,6 +55,7 @@ const MatchesListingIdRoute = MatchesListingIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/impact': typeof ImpactRoute
   '/listings': typeof ListingsRoute
   '/post': typeof PostRoute
   '/signin': typeof SigninRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/impact': typeof ImpactRoute
   '/listings': typeof ListingsRoute
   '/post': typeof PostRoute
   '/signin': typeof SigninRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/impact': typeof ImpactRoute
   '/listings': typeof ListingsRoute
   '/post': typeof PostRoute
   '/signin': typeof SigninRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/impact'
     | '/listings'
     | '/post'
     | '/signin'
@@ -83,10 +93,17 @@ export interface FileRouteTypes {
     | '/matches/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/listings' | '/post' | '/signin' | '/matches/$listingId' | '/matches'
+    | '/'
+    | '/impact'
+    | '/listings'
+    | '/post'
+    | '/signin'
+    | '/matches/$listingId'
+    | '/matches'
   id:
     | '__root__'
     | '/'
+    | '/impact'
     | '/listings'
     | '/post'
     | '/signin'
@@ -96,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ImpactRoute: typeof ImpactRoute
   ListingsRoute: typeof ListingsRoute
   PostRoute: typeof PostRoute
   SigninRoute: typeof SigninRoute
@@ -110,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/impact': {
+      id: '/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof ImpactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/listings': {
@@ -152,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ImpactRoute: ImpactRoute,
   ListingsRoute: ListingsRoute,
   PostRoute: PostRoute,
   SigninRoute: SigninRoute,
