@@ -29,7 +29,10 @@ function Logo() {
 }
 
 // Add each link here as its route is built (matches, post, listings, impact).
-const NAV: { to: "/"; label: string }[] = [{ to: "/", label: "Home" }];
+const NAV: { to: "/" | "/matches"; label: string }[] = [
+  { to: "/", label: "Home" },
+  { to: "/matches", label: "Matches" },
+];
 
 export function TopNav({ signedIn }: { signedIn: boolean }) {
   return (
@@ -48,6 +51,7 @@ export function TopNav({ signedIn }: { signedIn: boolean }) {
                 <Link
                   key={n.to}
                   to={n.to}
+                  activeOptions={{ exact: n.to === "/" }}
                   className="text-muted hover:text-ink"
                   activeProps={{
                     className:
