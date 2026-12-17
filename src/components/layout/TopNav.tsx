@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { getIncoming, useStore } from "../../store/store";
 import { FactoryMenu } from "./FactoryMenu";
 
 function Logo() {
@@ -29,12 +30,18 @@ function Logo() {
 }
 
 // Add each link here as its route is built (matches, post, listings, impact).
-const NAV: { to: "/" | "/matches"; label: string }[] = [
+const NAV: { to: "/" | "/matches" | "/post" | "/listings"; label: string }[] = [
   { to: "/", label: "Home" },
   { to: "/matches", label: "Matches" },
+  { to: "/post", label: "Post a listing" },
+  { to: "/listings", label: "My listings" },
 ];
 
 export function TopNav({ signedIn }: { signedIn: boolean }) {
+  const listings = useStore((s) => s.listings);
+  const requests = useStore((s) => s.requests);
+  const factoryId = useStore((s) => s.currentFactoryId);
+  const waiting = getIncoming(listings, requests, factoryId).length;
   return (
     <header className="border-line bg-paper border-b">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -59,6 +66,11 @@ export function TopNav({ signedIn }: { signedIn: boolean }) {
                   }}
                 >
                   {n.label}
+                  {n.to === "/listings" && waiting > 0 && (
+                    <span className="bg-signal text-ink ml-1.5 rounded-full px-1.5 py-0.5 text-xs font-bold">
+                      {waiting}
+                    </span>
+                  )}
                 </Link>
               ))}
             </nav>

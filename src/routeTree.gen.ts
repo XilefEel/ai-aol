@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ListingsRouteImport } from './routes/listings'
+import { Route as PostRouteImport } from './routes/post'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as MatchesIndexRouteImport } from './routes/matches.index'
 import { Route as MatchesListingIdRouteImport } from './routes/matches.$listingId'
@@ -17,6 +19,16 @@ import { Route as MatchesListingIdRouteImport } from './routes/matches.$listingI
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListingsRoute = ListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostRoute = PostRouteImport.update({
+  id: '/post',
+  path: '/post',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SigninRoute = SigninRouteImport.update({
@@ -37,12 +49,16 @@ const MatchesListingIdRoute = MatchesListingIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/listings': typeof ListingsRoute
+  '/post': typeof PostRoute
   '/signin': typeof SigninRoute
   '/matches/$listingId': typeof MatchesListingIdRoute
   '/matches/': typeof MatchesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/listings': typeof ListingsRoute
+  '/post': typeof PostRoute
   '/signin': typeof SigninRoute
   '/matches/$listingId': typeof MatchesListingIdRoute
   '/matches': typeof MatchesIndexRoute
@@ -50,20 +66,38 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/listings': typeof ListingsRoute
+  '/post': typeof PostRoute
   '/signin': typeof SigninRoute
   '/matches/$listingId': typeof MatchesListingIdRoute
   '/matches/': typeof MatchesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/signin' | '/matches/$listingId' | '/matches/'
+  fullPaths:
+    | '/'
+    | '/listings'
+    | '/post'
+    | '/signin'
+    | '/matches/$listingId'
+    | '/matches/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/signin' | '/matches/$listingId' | '/matches'
-  id: '__root__' | '/' | '/signin' | '/matches/$listingId' | '/matches/'
+  to:
+    '/' | '/listings' | '/post' | '/signin' | '/matches/$listingId' | '/matches'
+  id:
+    | '__root__'
+    | '/'
+    | '/listings'
+    | '/post'
+    | '/signin'
+    | '/matches/$listingId'
+    | '/matches/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ListingsRoute: typeof ListingsRoute
+  PostRoute: typeof PostRoute
   SigninRoute: typeof SigninRoute
   MatchesListingIdRoute: typeof MatchesListingIdRoute
   MatchesIndexRoute: typeof MatchesIndexRoute
@@ -76,6 +110,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/listings': {
+      id: '/listings'
+      path: '/listings'
+      fullPath: '/listings'
+      preLoaderRoute: typeof ListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post': {
+      id: '/post'
+      path: '/post'
+      fullPath: '/post'
+      preLoaderRoute: typeof PostRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signin': {
@@ -104,6 +152,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ListingsRoute: ListingsRoute,
+  PostRoute: PostRoute,
   SigninRoute: SigninRoute,
   MatchesListingIdRoute: MatchesListingIdRoute,
   MatchesIndexRoute: MatchesIndexRoute,
