@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { AcceptedBanner, type Celebration } from "../components/AcceptedBanner";
 import { EmptyState } from "../components/EmptyState";
 import { ListingCard } from "../components/ListingCard";
 import { RequestCard } from "../components/RequestCard";
 import { FACTORIES } from "../data/factories";
-import { MATERIALS } from "../data/materials";
+import { MATERIALS, MONTHS_PER_YEAR } from "../data/materials";
+import { impactSummary } from "../lib/calculations";
 import { getIncoming, useStore } from "../store/store";
+import type { DealRequest } from "../types";
 
 export const Route = createFileRoute("/listings")({ component: Listings });
 
@@ -18,6 +22,8 @@ function Listings() {
   const listings = useStore((s) => s.listings);
   const requests = useStore((s) => s.requests);
   const factoryId = useStore((s) => s.currentFactoryId);
+  const respond = useStore((s) => s.respond);
+  const [done, setDone] = useState<Celebration | null>(null);
 
   const mine = listings
     .filter((l) => l.factoryId === factoryId)
@@ -41,6 +47,33 @@ function Listings() {
     return { other, factory: FACTORIES.find((f) => f.id === other?.factoryId) };
   };
 
+  // Accepting: work out the before/after impact first, then update the data and show the banner.
+  function accept(r: DealRequest) {
+    const before = impactSummary(requests, listings, FACTORIES).annual;
+    const after = impactSummary(
+      requests.map((x) =>
+        x.id === r.id ? { ...x, status: "accepted" as const } : x,
+      ),
+      listings,
+      FACTORIES,
+    ).annual;
+    const offer = listings.find((l) => l.id === r.offerListingId);
+    const need = listings.find((l) => l.id === r.needListingId);
+    if (!offer || !need) return;
+    const partner = mineIds.has(offer.id) ? need : offer;
+    respond(r.id, "accepted");
+    setDone({
+      id: r.id,
+      partner:
+        FACTORIES.find((f) => f.id === partner.factoryId)?.name ??
+        "your partner",
+      material: MATERIALS[offer.material].name,
+      tonnesPerMonth: (after.tonnes - before.tonnes) / MONTHS_PER_YEAR,
+      before,
+      after,
+    });
+  }
+
   return (
     <section className="space-y-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -56,13 +89,20 @@ function Listings() {
       <div>
         <h2 className="text-xl font-semibold">Incoming requests</h2>
         <div className="mt-3">
+          {done && (
+            <AcceptedBanner
+              key={done.id}
+              c={done}
+              onDismiss={() => setDone(null)}
+            />
+          )}
           {incoming.length ? (
             <ul className="divide-line border-line bg-paper divide-y rounded-lg border">
               {incoming.map((r) => (
-                <RequestCard key={r.id} request={r} />
+                <RequestCard key={r.id} request={r} onAccept={accept} />
               ))}
             </ul>
-          ) : (
+          ) : done ? null : (
             <EmptyState title="No requests waiting">
               When another factory asks to connect on one of your listings, it
               appears here to accept or decline.

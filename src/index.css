@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+/* Ouro theme tokens (Tailwind v4). Use as bg-concrete, text-ink, bg-loop, text-signal, bg-mat-wood, font-display ... */
+@theme {
+  --color-concrete: #e6e4df;
+  --color-paper: #f4f3ef;
+  --color-line: #cdc9c0;
+  --color-ink: #16281f;
+  --color-muted: #5a665f;
+  --color-loop: #1f7a4d;
+  --color-loop-dark: #165c39;
+  --color-signal: #f2c230;
+  --color-alert: #b3412e;
+
+  --color-mat-wood: #b7791f;
+  --color-mat-plastic: #2b6cb0;
+  --color-mat-metal: #4a5568;
+  --color-mat-textile: #b83280;
+  --color-mat-paper: #2f855a;
+  --color-mat-oil: #c05621;
+
+  --font-display: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-concrete);
+  }
+  body {
+    @apply bg-concrete text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-loop);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

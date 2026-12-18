@@ -7,7 +7,13 @@ import { getFactory, useStore } from "../store/store";
 import type { DealRequest } from "../types";
 
 /** A pending request from another factory, with Accept and Decline. */
-export function RequestCard({ request }: { request: DealRequest }) {
+export function RequestCard({
+  request,
+  onAccept,
+}: {
+  request: DealRequest;
+  onAccept: (r: DealRequest) => void;
+}) {
   const listings = useStore((s) => s.listings);
   const factoryId = useStore((s) => s.currentFactoryId);
   const respond = useStore((s) => s.respond);
@@ -55,7 +61,7 @@ export function RequestCard({ request }: { request: DealRequest }) {
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => respond(request.id, "accepted")}
+            onClick={() => onAccept(request)}
             className="bg-loop text-paper hover:bg-loop-dark rounded-md px-4 py-2 text-sm font-semibold"
           >
             Accept
