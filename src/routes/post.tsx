@@ -102,6 +102,7 @@ function Post() {
             inputMode="decimal"
             min="0.1"
             max="1000"
+            step="any"
             value={tonnes}
             onChange={(e) => setTonnes(e.target.value)}
             className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"

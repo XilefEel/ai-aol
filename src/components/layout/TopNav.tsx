@@ -46,6 +46,7 @@ export function TopNav({ signedIn }: { signedIn: boolean }) {
   const requests = useStore((s) => s.requests);
   const factoryId = useStore((s) => s.currentFactoryId);
   const waiting = getIncoming(listings, requests, factoryId).length;
+
   return (
     <header className="border-line bg-paper border-b">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -56,6 +57,7 @@ export function TopNav({ signedIn }: { signedIn: boolean }) {
           >
             <Logo /> Ouro
           </Link>
+
           {signedIn && (
             <nav className="flex gap-5 text-sm font-medium">
               {NAV.map((n) => (
