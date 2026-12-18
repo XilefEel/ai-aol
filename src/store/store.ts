@@ -58,11 +58,22 @@ export const useStore = create<Store>()(
       },
 
       closeListing: (id) =>
-        set((s) => ({
-          listings: s.listings.map((l) =>
-            l.id === id && l.status === "open" ? { ...l, status: "closed" } : l,
-          ),
-        })),
+        set((s) => {
+          const decidedAt = new Date().toISOString();
+          return {
+            listings: s.listings.map((l) =>
+              l.id === id && l.status === "open"
+                ? { ...l, status: "closed" as const }
+                : l,
+            ),
+            requests: s.requests.map((r) =>
+              r.status === "requested" &&
+              (r.offerListingId === id || r.needListingId === id)
+                ? { ...r, status: "declined" as const, decidedAt }
+                : r,
+            ),
+          };
+        }),
 
       requestContact: (sourceId, partnerId) => {
         const { listings, requests, currentFactoryId } = get();
@@ -85,6 +96,9 @@ export const useStore = create<Store>()(
       respond: (id, status) =>
         set((s) => {
           const decidedAt = new Date().toISOString();
+          const req = s.requests.find((r) => r.id === id);
+          if (!req || req.status !== "requested") return {};
+
           const decide = (patch: Partial<DealRequest>) =>
             s.requests.map((r) =>
               r.id === id ? { ...r, ...patch, decidedAt } : r,
@@ -92,12 +106,18 @@ export const useStore = create<Store>()(
           if (status === "declined")
             return { requests: decide({ status: "declined" }) };
 
-          const req = s.requests.find((r) => r.id === id);
           const offer = s.listings.find((l) => l.id === req?.offerListingId);
           const need = s.listings.find((l) => l.id === req?.needListingId);
           const tonnes =
             offer && need ? commitTonnes(offer, need, s.requests) : 0;
-          if (!offer || !need || tonnes <= 0)
+
+          if (
+            !offer ||
+            !need ||
+            offer.status !== "open" ||
+            need.status !== "open" ||
+            tonnes <= 0
+          )
             return { requests: decide({ status: "declined" }) }; // nothing left to commit
 
           // Commit the tonnes, fill any listing that is now used up, and decline other pending requests on it.
@@ -151,7 +171,9 @@ export function getIncoming(
   factoryId: string | null,
 ) {
   const mine = new Set(
-    listings.filter((l) => l.factoryId === factoryId).map((l) => l.id),
+    listings
+      .filter((l) => l.factoryId === factoryId && l.status === "open")
+      .map((l) => l.id),
   );
   return requests.filter(
     (r) =>
