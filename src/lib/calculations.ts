@@ -104,16 +104,11 @@ export function impactSummary(
     if (!fo || !fn) continue;
 
     const km = distanceKm(fo, fn);
-
+    const t = r.tonnes ?? Math.min(offer.tonnesPerMonth, need.tonnesPerMonth); // committed tonnes
     deals.push({
       request: r,
       material: offer.material,
-      economics: dealEconomics(
-        MATERIALS[offer.material],
-        offer.tonnesPerMonth,
-        need.tonnesPerMonth,
-        km,
-      ),
+      economics: dealEconomics(MATERIALS[offer.material], t, t, km),
     });
   }
 

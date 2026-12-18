@@ -2,7 +2,7 @@ export type MaterialId =
   "wood" | "plastic" | "metal" | "textile" | "paper" | "oil";
 export type Condition = "clean" | "sorted" | "mixed";
 export type Side = "offering" | "needing";
-export type ListingStatus = "open" | "closed";
+export type ListingStatus = "open" | "closed" | "filled";
 export type RequestStatus = "requested" | "accepted" | "declined";
 
 export interface Factory {
@@ -45,6 +45,7 @@ export interface DealRequest {
   needListingId: string;
   requestedBy: string; // factoryId
   status: RequestStatus;
+  tonnes?: number; // tonnes per month committed when accepted
   createdAt: string;
   decidedAt?: string;
 }

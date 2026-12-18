@@ -3,9 +3,12 @@ import { useState } from "react";
 import { useStore } from "../store/store";
 import type { Listing } from "../types";
 import { MaterialTag } from "./MaterialTag";
+import { remainingTonnes } from "../lib/capacity";
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const closeListing = useStore((s) => s.closeListing);
+  const requests = useStore((s) => s.requests);
+  const left = remainingTonnes(listing, requests);
   const [confirming, setConfirming] = useState(false);
   const open = listing.status === "open";
 
@@ -21,7 +24,10 @@ export function ListingCard({ listing }: { listing: Listing }) {
       <div className="min-w-48 flex-1">
         <MaterialTag material={listing.material} />
         <div className="text-muted text-sm">
-          {listing.tonnesPerMonth} t per month · {listing.condition}
+          {left < listing.tonnesPerMonth
+            ? `${left} of ${listing.tonnesPerMonth} t per month still available`
+            : `${listing.tonnesPerMonth} t per month`}{" "}
+          · {listing.condition}
         </div>
       </div>
       {open ? (
@@ -58,7 +64,9 @@ export function ListingCard({ listing }: { listing: Listing }) {
           )}
         </div>
       ) : (
-        <span className="text-muted text-sm font-semibold">Closed</span>
+        <span className="text-muted text-sm font-semibold">
+          {listing.status === "filled" ? "Filled" : "Closed"}
+        </span>
       )}
     </li>
   );

@@ -5,8 +5,9 @@ import { EmptyState } from "../components/EmptyState";
 import { ListingCard } from "../components/ListingCard";
 import { RequestCard } from "../components/RequestCard";
 import { FACTORIES } from "../data/factories";
-import { MATERIALS, MONTHS_PER_YEAR } from "../data/materials";
+import { MATERIALS } from "../data/materials";
 import { impactSummary } from "../lib/calculations";
+import { commitTonnes } from "../lib/capacity";
 import { getIncoming, useStore } from "../store/store";
 import type { DealRequest } from "../types";
 
@@ -49,17 +50,21 @@ function Listings() {
 
   // Accepting: work out the before/after impact first, then update the data and show the banner.
   function accept(r: DealRequest) {
+    const offer = listings.find((l) => l.id === r.offerListingId);
+    const need = listings.find((l) => l.id === r.needListingId);
+    if (!offer || !need) return;
+    const tonnes = commitTonnes(offer, need, requests);
+    if (tonnes <= 0) return;
+
     const before = impactSummary(requests, listings, FACTORIES).annual;
     const after = impactSummary(
       requests.map((x) =>
-        x.id === r.id ? { ...x, status: "accepted" as const } : x,
+        x.id === r.id ? { ...x, status: "accepted" as const, tonnes } : x,
       ),
       listings,
       FACTORIES,
     ).annual;
-    const offer = listings.find((l) => l.id === r.offerListingId);
-    const need = listings.find((l) => l.id === r.needListingId);
-    if (!offer || !need) return;
+
     const partner = mineIds.has(offer.id) ? need : offer;
     respond(r.id, "accepted");
     setDone({
@@ -68,7 +73,7 @@ function Listings() {
         FACTORIES.find((f) => f.id === partner.factoryId)?.name ??
         "your partner",
       material: MATERIALS[offer.material].name,
-      tonnesPerMonth: (after.tonnes - before.tonnes) / MONTHS_PER_YEAR,
+      tonnesPerMonth: tonnes,
       before,
       after,
     });

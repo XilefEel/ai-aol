@@ -27,7 +27,7 @@ function Post() {
   const t = Number(tonnes);
   const valid = Number.isFinite(t) && t > 0 && t <= 1000;
 
-  function submit(e: React.FormEvent) {
+  function submit(e: React.SubmitEvent) {
     e.preventDefault();
     if (!valid) return;
     const listing = postListing({
@@ -100,16 +100,15 @@ function Post() {
             id="tonnes"
             type="number"
             inputMode="decimal"
-            min="0.5"
+            min="0.1"
             max="1000"
-            step="0.5"
             value={tonnes}
             onChange={(e) => setTonnes(e.target.value)}
             className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
           />
           {!valid && (
             <p className="text-alert mt-1 text-sm">
-              Enter an amount between 0.5 and 1000 tonnes.
+              Enter an amount between 0.1 and 1000 tonnes.
             </p>
           )}
         </div>

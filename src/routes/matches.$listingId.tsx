@@ -26,12 +26,13 @@ function whyBlocked(e: ExcludedCandidate, source: Listing) {
 function Matches() {
   const { listingId } = Route.useParams();
   const listings = useStore((s) => s.listings);
+  const requests = useStore((s) => s.requests);
   const factoryId = useStore((s) => s.currentFactoryId);
 
   const source = listings.find((l) => l.id === listingId);
   const result = useMemo(
-    () => (source ? findMatches(source, listings, FACTORIES) : null),
-    [source, listings],
+    () => (source ? findMatches(source, listings, FACTORIES, requests) : null),
+    [source, listings, requests],
   );
 
   // Not yours (e.g. after switching factory) or closed: go back to your own first listing.

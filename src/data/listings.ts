@@ -18,7 +18,7 @@ const mk = (
   createdAt: "2026-11-20T08:00:00.000Z",
 });
 
-export const SEED_LISTINGS: Listing[] = [
+const RAW: Listing[] = [
   // Wood: l01 has 3 strong matches and 1 candidate blocked by condition (l05)
   mk(1, "f01", "offering", "wood", 10, "sorted"),
   mk(2, "f02", "needing", "wood", 10, "sorted"),
@@ -39,3 +39,9 @@ export const SEED_LISTINGS: Listing[] = [
   mk(14, "f11", "offering", "oil", 3, "clean"),
   mk(15, "f12", "needing", "oil", 6, "clean"),
 ];
+
+// Listings fully used by the pre-accepted deals (see deals.ts) start as filled.
+const FILLED = new Set(["l08", "l10", "l12"]);
+export const SEED_LISTINGS: Listing[] = RAW.map((l) =>
+  FILLED.has(l.id) ? { ...l, status: "filled" as const } : l,
+);

@@ -1,5 +1,6 @@
 import type {
   Condition,
+  DealRequest,
   ExcludedCandidate,
   Factory,
   FactorScore,
@@ -9,6 +10,7 @@ import type {
 } from "../types";
 import { MATERIALS, TRANSPORT } from "../data/materials";
 import { dealEconomics } from "./calculations";
+import { remainingTonnes } from "./capacity";
 import { distanceKm } from "./distance";
 
 export const WEIGHTS = {
@@ -17,7 +19,6 @@ export const WEIGHTS = {
   condition: 20,
   savings: 15,
 } as const;
-
 const RANK: Record<Condition, number> = { clean: 3, sorted: 2, mixed: 1 };
 const CONDITION_BONUS = [1.0, 0.8, 0.6]; // 0, 1, 2 steps better than needed
 
@@ -33,7 +34,9 @@ export function findMatches(
   source: Listing,
   listings: Listing[],
   factories: Factory[],
+  requests: DealRequest[] = [],
 ): MatchResult {
+  const qty = (l: Listing) => remainingTonnes(l, requests); // tonnes still available after accepted deals
   const F = new Map(factories.map((f) => [f.id, f]));
   const sf = F.get(source.factoryId);
   if (!sf) return { matches: [], excluded: [] };
@@ -49,17 +52,20 @@ export function findMatches(
   const excluded: ExcludedCandidate[] = [];
 
   for (const c of listings) {
-    if (c.id === source.id || c.status !== "open" || c.side === source.side)
+    if (
+      c.id === source.id ||
+      c.status !== "open" ||
+      c.side === source.side ||
+      qty(c) <= 0
+    )
       continue;
     if (c.material !== source.material || c.factoryId === source.factoryId)
       continue;
     const pf = F.get(c.factoryId);
     if (!pf) continue;
-
     const km = distanceKm(sf, pf);
     const offer = source.side === "offering" ? source : c;
     const need = source.side === "offering" ? c : source;
-
     if (km > TRANSPORT.maxKm)
       excluded.push({
         listing: c,
@@ -82,19 +88,16 @@ export function findMatches(
     ...p,
     eco: dealEconomics(
       MATERIALS[source.material],
-      p.offer.tonnesPerMonth,
-      p.need.tonnesPerMonth,
+      qty(p.offer),
+      qty(p.need),
       p.km,
     ),
   }));
-
   const best = Math.max(1, ...withEco.map((p) => p.eco.totalSavings));
 
   const matches: Match[] = withEco.map((p) => {
     const q =
-      Math.min(p.offer.tonnesPerMonth, p.need.tonnesPerMonth) /
-      Math.max(p.offer.tonnesPerMonth, p.need.tonnesPerMonth);
-
+      Math.min(qty(p.offer), qty(p.need)) / Math.max(qty(p.offer), qty(p.need));
     const d = Math.max(0, 1 - p.km / TRANSPORT.maxKm);
     const steps = RANK[p.offer.condition] - RANK[p.need.condition];
     const c = CONDITION_BONUS[Math.min(steps, 2)];
@@ -113,13 +116,12 @@ export function findMatches(
       points: ratio * WEIGHTS[key],
       note,
     });
-
     const factors = [
       mk(
         "quantity",
         "Quantity fit",
         q,
-        `${p.offer.tonnesPerMonth} t offered vs ${p.need.tonnesPerMonth} t needed`,
+        `${qty(p.offer)} t offered vs ${qty(p.need)} t needed`,
       ),
       mk(
         "distance",
@@ -143,7 +145,6 @@ export function findMatches(
       ),
     ];
     const score = Math.round(factors.reduce((a, f) => a + f.points, 0));
-
     return {
       offer: p.offer,
       need: p.need,
@@ -167,27 +168,22 @@ export function noMatchHint(r: MatchResult): string {
   if (r.matches.length) return "";
   if (!r.excluded.length)
     return "No factory has posted the opposite side of this material yet. Check back soon, or post a related listing.";
-
   const far = r.excluded.filter((e) => e.reason === "distance").length;
   const cond = r.excluded.filter((e) => e.reason === "condition").length;
   const parts: string[] = [];
-
   if (far)
     parts.push(
       `${far} partner${far > 1 ? "s are" : " is"} beyond ${TRANSPORT.maxKm} km`,
     );
-
   if (cond)
     parts.push(
       `${cond} need${cond > 1 ? "" : "s"} a better condition than listed`,
     );
-
   const tip =
     cond && !far
       ? "Try sorting the material to a better condition."
       : far && !cond
         ? "Try a partner closer to you, or post a related listing."
         : "Try better sorting, or post a related listing.";
-
   return `${parts.join(" and ")}. ${tip}`;
 }

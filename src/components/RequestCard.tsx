@@ -1,6 +1,7 @@
 import { FACTORIES } from "../data/factories";
 import { MATERIALS } from "../data/materials";
 import { dealEconomics } from "../lib/calculations";
+import { remainingTonnes } from "../lib/capacity";
 import { distanceKm } from "../lib/distance";
 import { formatCo2, formatKm, formatRp } from "../lib/format";
 import { getFactory, useStore } from "../store/store";
@@ -17,6 +18,7 @@ export function RequestCard({
   const listings = useStore((s) => s.listings);
   const factoryId = useStore((s) => s.currentFactoryId);
   const respond = useStore((s) => s.respond);
+  const requests = useStore((s) => s.requests);
 
   const offer = listings.find((l) => l.id === request.offerListingId);
   const need = listings.find((l) => l.id === request.needListingId);
@@ -31,8 +33,8 @@ export function RequestCard({
   const km = distanceKm(me, them);
   const e = dealEconomics(
     MATERIALS[offer.material],
-    offer.tonnesPerMonth,
-    need.tonnesPerMonth,
+    remainingTonnes(offer, requests),
+    remainingTonnes(need, requests),
     km,
   );
   const mine = iAmSeller ? e.sellerSavings : e.buyerSavings;

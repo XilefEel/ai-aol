@@ -1,16 +1,16 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-
 import { SEED_REQUESTS } from "../data/deals";
 import { FACTORIES } from "../data/factories";
 import { SEED_LISTINGS } from "../data/listings";
 import type {
-  Side,
-  MaterialId,
   Condition,
-  Listing,
   DealRequest,
+  Listing,
+  MaterialId,
+  Side,
 } from "../types";
+import { commitTonnes, remainingTonnes } from "../lib/capacity";
 
 export interface NewListing {
   side: Side;
@@ -60,7 +60,7 @@ export const useStore = create<Store>()(
       closeListing: (id) =>
         set((s) => ({
           listings: s.listings.map((l) =>
-            l.id === id ? { ...l, status: "closed" } : l,
+            l.id === id && l.status === "open" ? { ...l, status: "closed" } : l,
           ),
         })),
 
@@ -68,12 +68,9 @@ export const useStore = create<Store>()(
         const { listings, requests, currentFactoryId } = get();
         const a = listings.find((l) => l.id === sourceId);
         const b = listings.find((l) => l.id === partnerId);
-
         if (!a || !b || !currentFactoryId) return;
         const [offer, need] = a.side === "offering" ? [a, b] : [b, a];
-
         if (findRequest(requests, offer.id, need.id)) return; // already requested or accepted
-
         const request: DealRequest = {
           id: uid("r"),
           offerListingId: offer.id,
@@ -86,18 +83,47 @@ export const useStore = create<Store>()(
       },
 
       respond: (id, status) =>
-        set((s) => ({
-          requests: s.requests.map((r) =>
-            r.id === id
-              ? { ...r, status, decidedAt: new Date().toISOString() }
-              : r,
-          ),
-        })),
+        set((s) => {
+          const decidedAt = new Date().toISOString();
+          const decide = (patch: Partial<DealRequest>) =>
+            s.requests.map((r) =>
+              r.id === id ? { ...r, ...patch, decidedAt } : r,
+            );
+          if (status === "declined")
+            return { requests: decide({ status: "declined" }) };
+
+          const req = s.requests.find((r) => r.id === id);
+          const offer = s.listings.find((l) => l.id === req?.offerListingId);
+          const need = s.listings.find((l) => l.id === req?.needListingId);
+          const tonnes =
+            offer && need ? commitTonnes(offer, need, s.requests) : 0;
+          if (!offer || !need || tonnes <= 0)
+            return { requests: decide({ status: "declined" }) }; // nothing left to commit
+
+          // Commit the tonnes, fill any listing that is now used up, and decline other pending requests on it.
+          const accepted = decide({ status: "accepted", tonnes });
+          const filled = new Set(
+            [offer, need]
+              .filter((l) => remainingTonnes(l, accepted) <= 0)
+              .map((l) => l.id),
+          );
+          return {
+            listings: s.listings.map((l) =>
+              filled.has(l.id) ? { ...l, status: "filled" as const } : l,
+            ),
+            requests: accepted.map((r) =>
+              r.status === "requested" &&
+              (filled.has(r.offerListingId) || filled.has(r.needListingId))
+                ? { ...r, status: "declined" as const, decidedAt }
+                : r,
+            ),
+          };
+        }),
 
       // Back to the seed data; stays signed in so a demo can restart in place.
       reset: () => set({ listings: SEED_LISTINGS, requests: SEED_REQUESTS }),
     }),
-    { name: "ouro" },
+    { name: "ouro:v3" },
   ),
 );
 
