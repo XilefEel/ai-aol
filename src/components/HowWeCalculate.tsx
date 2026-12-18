@@ -12,7 +12,6 @@ export function HowWeCalculate() {
   const th =
     "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted";
   const td = "px-3 py-2 whitespace-nowrap";
-
   return (
     <section className="border-line bg-paper rounded-lg border p-6">
       <h2 className="text-2xl font-bold">How we calculate this</h2>
@@ -31,8 +30,9 @@ export function HowWeCalculate() {
         <div>
           <h3 className="font-semibold">Rp saved</h3>
           <p className="text-muted mt-1 text-sm">
-            Seller: avoided disposal cost plus the price the buyer pays. Buyer:
-            virgin price minus the price they pay, minus transport (
+            Seller: avoided disposal cost plus the price the buyer pays, minus
+            Ouro's {Math.round(PLATFORM_FEE_RATE * 100)}% fee. Buyer: virgin
+            price minus the price they pay, minus transport (
             {formatRp(TRANSPORT.costPerTonneKm)} per tonne-km, paid by the
             buyer). The price between them moves money from one side to the
             other and does not change the total.
@@ -64,7 +64,6 @@ export function HowWeCalculate() {
               <th className={th}>Avoided disposal kg CO₂/t</th>
             </tr>
           </thead>
-
           <tbody className="divide-line divide-y">
             {MATERIAL_LIST.map((m) => (
               <tr key={m.id}>
@@ -110,7 +109,8 @@ export function HowWeCalculate() {
         </li>
         <li>
           Ouro earns a {Math.round(PLATFORM_FEE_RATE * 100)}% success fee on the
-          value of each accepted deal, and nothing before that.
+          value of each accepted deal, paid by the seller out of their revenue,
+          and nothing before that. All savings shown are after the fee.
         </li>
       </ul>
     </section>

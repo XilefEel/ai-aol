@@ -19,6 +19,8 @@ export interface NewListing {
   condition: Condition;
 }
 
+export type RespondResult = number | null;
+
 interface Store {
   listings: Listing[];
   requests: DealRequest[];
@@ -28,7 +30,10 @@ interface Store {
   postListing: (input: NewListing) => Listing;
   closeListing: (id: string) => void;
   requestContact: (sourceListingId: string, partnerListingId: string) => void;
-  respond: (requestId: string, status: "accepted" | "declined") => void;
+  respond: (
+    requestId: string,
+    status: "accepted" | "declined",
+  ) => RespondResult;
   reset: () => void;
 }
 
@@ -93,7 +98,8 @@ export const useStore = create<Store>()(
         set({ requests: [request, ...requests] });
       },
 
-      respond: (id, status) =>
+      respond: (id, status) => {
+        let result: RespondResult = null;
         set((s) => {
           const decidedAt = new Date().toISOString();
           const req = s.requests.find((r) => r.id === id);
@@ -106,8 +112,8 @@ export const useStore = create<Store>()(
           if (status === "declined")
             return { requests: decide({ status: "declined" }) };
 
-          const offer = s.listings.find((l) => l.id === req?.offerListingId);
-          const need = s.listings.find((l) => l.id === req?.needListingId);
+          const offer = s.listings.find((l) => l.id === req.offerListingId);
+          const need = s.listings.find((l) => l.id === req.needListingId);
           const tonnes =
             offer && need ? commitTonnes(offer, need, s.requests) : 0;
 
@@ -121,6 +127,7 @@ export const useStore = create<Store>()(
             return { requests: decide({ status: "declined" }) }; // nothing left to commit
 
           // Commit the tonnes, fill any listing that is now used up, and decline other pending requests on it.
+          result = tonnes;
           const accepted = decide({ status: "accepted", tonnes });
           const filled = new Set(
             [offer, need]
@@ -138,7 +145,9 @@ export const useStore = create<Store>()(
                 : r,
             ),
           };
-        }),
+        });
+        return result;
+      },
 
       // Back to the seed data; stays signed in so a demo can restart in place.
       reset: () => set({ listings: SEED_LISTINGS, requests: SEED_REQUESTS }),

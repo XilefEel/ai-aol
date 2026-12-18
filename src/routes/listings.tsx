@@ -7,7 +7,6 @@ import { RequestCard } from "../components/RequestCard";
 import { FACTORIES } from "../data/factories";
 import { MATERIALS } from "../data/materials";
 import { impactSummary } from "../lib/calculations";
-import { commitTonnes } from "../lib/capacity";
 import { getIncoming, useStore } from "../store/store";
 import type { DealRequest } from "../types";
 
@@ -48,25 +47,24 @@ function Listings() {
     return { other, factory: FACTORIES.find((f) => f.id === other?.factoryId) };
   };
 
-  // Accepting: work out the before/after impact first, then update the data and show the banner.
+  // The store decides whether the request can be accepted and how much is committed.
   function accept(r: DealRequest) {
     const offer = listings.find((l) => l.id === r.offerListingId);
     const need = listings.find((l) => l.id === r.needListingId);
     if (!offer || !need) return;
-    const tonnes = commitTonnes(offer, need, requests);
-    if (tonnes <= 0) return;
 
     const before = impactSummary(requests, listings, FACTORIES).annual;
+    const tonnes = respond(r.id, "accepted");
+    if (tonnes === null) return;
+
+    const state = useStore.getState();
     const after = impactSummary(
-      requests.map((x) =>
-        x.id === r.id ? { ...x, status: "accepted" as const, tonnes } : x,
-      ),
-      listings,
+      state.requests,
+      state.listings,
       FACTORIES,
     ).annual;
 
     const partner = mineIds.has(offer.id) ? need : offer;
-    respond(r.id, "accepted");
     setDone({
       id: r.id,
       partner:

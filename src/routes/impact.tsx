@@ -29,7 +29,6 @@ function Impact() {
     co2Kg: m.co2Kg * k,
     color: m.color,
   }));
-
   const L = new Map(listings.map((l) => [l.id, l]));
   const name = (listingId: string) =>
     FACTORIES.find((f) => f.id === L.get(listingId)?.factoryId)?.name ?? "";
@@ -43,8 +42,8 @@ function Impact() {
         <div>
           <h1 className="text-3xl font-bold">Impact</h1>
           <p className="text-muted mt-1">
-            Counted from accepted matches only. Illustrative assumptions, not
-            measured data.
+            Counted from accepted matches only. Savings are after Ouro's fee.
+            Illustrative assumptions, not measured data.
           </p>
         </div>
         <div
@@ -124,7 +123,6 @@ function Impact() {
             <p className="text-muted mb-3 text-sm">
               Per {period}. Hover a bar for savings and CO₂.
             </p>
-
             <ImpactChart data={chart} />
           </div>
 

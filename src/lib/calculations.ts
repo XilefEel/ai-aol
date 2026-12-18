@@ -32,6 +32,8 @@ export function dealEconomics(
     tonnes * (material.virginPricePerTonne - secondaryPrice);
   const transportCost = tonnes * km * TRANSPORT.costPerTonneKm; // paid by the buyer
 
+  const platformFee = tonnes * secondaryPrice * PLATFORM_FEE_RATE; // paid by the seller, out of their revenue
+
   const co2Gross =
     tonnes *
     (material.virginCo2PerTonne -
@@ -44,13 +46,17 @@ export function dealEconomics(
     distanceKm: km,
     sellerDisposalAvoided,
     sellerRevenue,
-    sellerSavings: sellerDisposalAvoided + sellerRevenue,
+    sellerSavings: sellerDisposalAvoided + sellerRevenue - platformFee,
     buyerGrossSaving,
     transportCost,
     buyerSavings: buyerGrossSaving - transportCost,
     totalSavings:
-      sellerDisposalAvoided + sellerRevenue + buyerGrossSaving - transportCost,
-    platformFee: tonnes * secondaryPrice * PLATFORM_FEE_RATE,
+      sellerDisposalAvoided +
+      sellerRevenue -
+      platformFee +
+      buyerGrossSaving -
+      transportCost,
+    platformFee,
     co2Gross,
     co2Transport,
     co2Avoided: Math.max(0, co2Gross - co2Transport),
@@ -63,7 +69,6 @@ export interface Totals {
   co2Kg: number;
   platformFee: number;
 }
-
 export interface MaterialImpact extends Totals {
   material: MaterialId;
   name: string;

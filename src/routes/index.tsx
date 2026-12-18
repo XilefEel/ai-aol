@@ -90,7 +90,8 @@ function Home() {
         <h2 className="text-xl font-semibold">How Ouro earns</h2>
         <p className="text-muted mt-2 max-w-2xl">
           A {Math.round(PLATFORM_FEE_RATE * 100)}% success fee on the value of
-          each accepted deal. Factories pay nothing until they save money. On
+          each accepted deal, paid by the seller. Factories pay nothing until
+          they save money, and every savings figure here is after the fee. On
           the accepted deals above, that is{" "}
           <span className="bg-signal/40 text-ink rounded px-1.5 font-semibold">
             {formatRp(summary.annual.platformFee)}

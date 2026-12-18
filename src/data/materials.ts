@@ -88,4 +88,4 @@ export const MONTHS_PER_YEAR = 12;
 export const CO2_PER_CAR_YEAR_KG = 2_400; // illustrative, for the "cars off the road" line
 
 export const ASSUMPTION_NOTE =
-  "Illustrative assumptions, not measured data. Savings ignore reprocessing cost; the baseline is that the waste would otherwise be disposed of.";
+  "Illustrative assumptions, not measured data. Savings are after Ouro's fee (paid by the seller) and ignore reprocessing cost; the baseline is that the waste would otherwise be disposed of.";
