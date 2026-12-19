@@ -5,12 +5,70 @@ import { MaterialTag } from "../components/MaterialTag";
 import { FACTORIES } from "../data/factories";
 import { MATERIALS } from "../data/materials";
 import { impactSummary } from "../lib/calculations";
+import { commitTonnes, remainingTonnes } from "../lib/capacity";
 import { findMatches } from "../lib/matching";
 import { formatRp, formatTonnes } from "../lib/format";
 import { getFactory, getIncoming, useStore } from "../store/store";
-import type { DealRequest } from "../types";
+import type { DealRequest, Listing } from "../types";
 
 export const Route = createFileRoute("/")({ component: Home });
+
+type Action = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  label: string;
+} & (
+  | { to: "/listings" | "/matches" | "/post" }
+  | { to: "/matches/$listingId"; listingId: string }
+);
+
+/** The other factory in a request or deal, and which side the current factory is on. */
+function partnerOf(
+  request: DealRequest,
+  listings: Listing[],
+  factoryId: string | null,
+) {
+  const offer = listings.find((l) => l.id === request.offerListingId);
+  const need = listings.find((l) => l.id === request.needListingId);
+  const isSeller = offer?.factoryId === factoryId;
+  const theirs = isSeller ? need : offer;
+  return {
+    offer,
+    need,
+    isSeller,
+    factory: FACTORIES.find((f) => f.id === theirs?.factoryId),
+  };
+}
+
+function ActionLink({ action }: { action: Action }) {
+  const className =
+    "bg-signal text-ink hover:bg-signal/90 mt-6 inline-flex rounded-md px-4 py-2.5 font-semibold";
+  const content = (
+    <>
+      {action.label}
+      <span aria-hidden="true" className="ml-2">
+        →
+      </span>
+    </>
+  );
+  if (action.to === "/matches/$listingId") {
+    return (
+      <Link
+        to="/matches/$listingId"
+        params={{ listingId: action.listingId }}
+        className={className}
+      >
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <Link to={action.to} className={className}>
+      {content}
+    </Link>
+  );
+}
 
 function Home() {
   const factory = getFactory(useStore((s) => s.currentFactoryId));
@@ -24,10 +82,7 @@ function Home() {
   );
   const openListings = useMemo(
     () =>
-      listings.filter(
-        (listing) =>
-          listing.factoryId === factoryId && listing.status === "open",
-      ),
+      listings.filter((l) => l.factoryId === factoryId && l.status === "open"),
     [factoryId, listings],
   );
   const incoming = useMemo(
@@ -42,16 +97,12 @@ function Home() {
       })),
     [openListings, listings, requests],
   );
-  const recentDeals = useMemo(
+  // All of this factory's accepted deals, newest first. The tile counts these; the list shows the latest few.
+  const myDeals = useMemo(
     () =>
       summary.deals
-        .filter((deal) => {
-          const offer = listings.find(
-            (listing) => listing.id === deal.request.offerListingId,
-          );
-          const need = listings.find(
-            (listing) => listing.id === deal.request.needListingId,
-          );
+        .filter(({ request }) => {
+          const { offer, need } = partnerOf(request, listings, factoryId);
           return (
             offer?.factoryId === factoryId || need?.factoryId === factoryId
           );
@@ -60,95 +111,59 @@ function Home() {
           (b.request.decidedAt ?? b.request.createdAt).localeCompare(
             a.request.decidedAt ?? a.request.createdAt,
           ),
-        )
-        .slice(0, 4),
+        ),
     [factoryId, listings, summary.deals],
   );
+  const recentDeals = myDeals.slice(0, 4);
 
-  const firstRequest = incoming[0];
   const strongest = [...listingMatches]
     .filter(({ matches }) => matches.length > 0)
     .sort((a, b) => b.matches[0].score - a.matches[0].score)[0];
-  const action = firstRequest
-    ? {
-        eyebrow: "A request needs your attention",
-        title: `Review ${incoming.length} incoming request${incoming.length === 1 ? "" : "s"}`,
-        description:
-          "A partner is waiting to hear from you. Review the details and accept or decline.",
-        label: "Review requests",
-        to: "/listings" as const,
-      }
-    : strongest
-      ? {
-          eyebrow: "Your strongest opportunity",
-          title: `A ${strongest.matches[0].label.toLowerCase()} is waiting`,
-          description: `${strongest.matches[0].partnerFactory.name} could use your ${MATERIALS[strongest.listing.material].name.toLowerCase()}. Compare the match and start a conversation.`,
-          label: "Review top match",
-          to: "/matches/$listingId" as const,
-          listingId: strongest.listing.id,
-        }
-      : openListings.length
-        ? {
-            eyebrow: "Keep things moving",
-            title: "Find a partner for your listings",
-            description:
-              "Browse your open listings and see whether a new partner has joined the network.",
-            label: "Check my listings",
-            to: "/matches" as const,
-          }
-        : {
-            eyebrow: "Get started",
-            title: "List a material to find a partner",
-            description:
-              "Share what your factory has available or needs, and Ouro will find nearby matches.",
-            label: "Post a listing",
-            to: "/post" as const,
-          };
 
-  const partnerForRequest = (request: DealRequest) => {
-    const offer = listings.find(
-      (listing) => listing.id === request.offerListingId,
-    );
-    const need = listings.find(
-      (listing) => listing.id === request.needListingId,
-    );
-    const mine = [offer, need].find(
-      (listing) => listing?.factoryId === factoryId,
-    );
-    const partner = [offer, need].find(
-      (listing) => listing && listing.id !== mine?.id,
-    );
-    const material = offer ? MATERIALS[offer.material] : null;
-    return {
-      factory: FACTORIES.find(
-        (candidate) => candidate.id === partner?.factoryId,
-      ),
-      material,
-      tonnes: Math.min(offer?.tonnesPerMonth ?? 0, need?.tonnesPerMonth ?? 0),
-      isSeller: offer?.factoryId === factoryId,
+  let action: Action;
+  if (incoming.length > 0) {
+    action = {
+      eyebrow: "A request needs your attention",
+      title: `Review ${incoming.length} incoming request${incoming.length === 1 ? "" : "s"}`,
+      description:
+        "A partner is waiting to hear from you. Review the details and accept or decline.",
+      label: "Review requests",
+      to: "/listings",
     };
-  };
-
-  const partnerForDeal = (request: DealRequest) => {
-    const offer = listings.find(
-      (listing) => listing.id === request.offerListingId,
-    );
-    const need = listings.find(
-      (listing) => listing.id === request.needListingId,
-    );
-    const mine = [offer, need].find(
-      (listing) => listing?.factoryId === factoryId,
-    );
-    const partner = [offer, need].find(
-      (listing) => listing && listing.id !== mine?.id,
-    );
-    return {
-      factory: FACTORIES.find(
-        (candidate) => candidate.id === partner?.factoryId,
-      ),
-      isSeller: offer?.factoryId === factoryId,
+  } else if (strongest) {
+    const top = strongest.matches[0];
+    const material = MATERIALS[strongest.listing.material].name.toLowerCase();
+    const what =
+      strongest.listing.side === "offering"
+        ? `could use your ${material}`
+        : `can supply the ${material} you need`;
+    action = {
+      eyebrow: "Your strongest opportunity",
+      title: `Your best match is ${top.partnerFactory.name}`,
+      description: `They ${what}. It scored ${top.score} out of 100 (${top.label.toLowerCase()}). Compare it and request contact.`,
+      label: "Review top match",
+      to: "/matches/$listingId",
+      listingId: strongest.listing.id,
     };
-  };
+  } else if (openListings.length > 0) {
+    action = {
+      eyebrow: "Keep things moving",
+      title: "Find a partner for your listings",
+      description:
+        "Browse your open listings and see whether a new partner has joined the network.",
+      label: "Check my listings",
+      to: "/matches",
+    };
+  } else {
+    action = {
+      eyebrow: "Get started",
+      title: "List a material to find a partner",
+      description:
+        "Share what your factory has available or needs, and Ouro will find nearby matches.",
+      label: "Post a listing",
+      to: "/post",
+    };
+  }
 
   return (
     <div className="space-y-8">
@@ -161,23 +176,10 @@ function Home() {
             {action.title}
           </h1>
           <p className="text-paper/75 mt-3 max-w-xl">{action.description}</p>
-          <Link
-            to={action.to}
-            params={
-              "listingId" in action
-                ? { listingId: action.listingId }
-                : undefined
-            }
-            className="bg-signal text-ink hover:bg-signal/90 mt-6 inline-flex rounded-md px-4 py-2.5 font-semibold"
-          >
-            {action.label}
-            <span aria-hidden="true" className="ml-2">
-              →
-            </span>
-          </Link>
+          <ActionLink action={action} />
         </div>
 
-        <div className="border-line bg-paper grid grid-cols-2 gap-px overflow-hidden rounded-xl border">
+        <div className="border-line bg-paper divide-line grid grid-cols-2 divide-x overflow-hidden rounded-xl border">
           <div className="p-5">
             <p className="text-muted text-sm">Open listings</p>
             <p className="font-display mt-1 text-3xl font-bold">
@@ -185,28 +187,9 @@ function Home() {
             </p>
           </div>
           <div className="p-5">
-            <p className="text-muted text-sm">Requests waiting</p>
+            <p className="text-muted text-sm">Accepted deals</p>
             <p className="font-display mt-1 text-3xl font-bold">
-              {incoming.length}
-            </p>
-          </div>
-          <div className="border-line col-span-2 border-t p-5">
-            <p className="text-muted text-sm">Your recent deals</p>
-            <p className="font-display mt-1 text-3xl font-bold">
-              {
-                summary.deals.filter((deal) => {
-                  const offer = listings.find(
-                    (listing) => listing.id === deal.request.offerListingId,
-                  );
-                  const need = listings.find(
-                    (listing) => listing.id === deal.request.needListingId,
-                  );
-                  return (
-                    offer?.factoryId === factoryId ||
-                    need?.factoryId === factoryId
-                  );
-                }).length
-              }
+              {myDeals.length}
             </p>
           </div>
         </div>
@@ -236,7 +219,15 @@ function Home() {
           {incoming.length > 0 ? (
             <ul className="divide-line border-line bg-paper mt-4 divide-y rounded-xl border">
               {incoming.slice(0, 3).map((request) => {
-                const partner = partnerForRequest(request);
+                const {
+                  offer,
+                  need,
+                  isSeller,
+                  factory: partner,
+                } = partnerOf(request, listings, factoryId);
+                const tonnes =
+                  offer && need ? commitTonnes(offer, need, requests) : 0;
+
                 return (
                   <li key={request.id} className="flex items-center gap-3 p-4">
                     <span className="bg-signal/40 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg">
@@ -244,20 +235,21 @@ function Home() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">
-                        {partner.factory?.name ?? "A nearby factory"}
+                        {partner?.name ?? "A nearby factory"}
                       </p>
                       <p className="text-muted mt-0.5 text-sm">
-                        {partner.isSeller ? "Wants to buy" : "Can supply"}{" "}
-                        {partner.material?.name.toLowerCase() ??
-                          "your material"}
-                        {partner.tonnes > 0
-                          ? ` · up to ${formatTonnes(partner.tonnes)}/month`
+                        {isSeller ? "Wants to buy" : "Can supply"}{" "}
+                        {offer
+                          ? MATERIALS[offer.material].name.toLowerCase()
+                          : "your material"}
+                        {tonnes > 0
+                          ? ` · up to ${formatTonnes(tonnes)}/month`
                           : ""}
                       </p>
                     </div>
                     <Link
                       to="/listings"
-                      aria-label={`Review request from ${partner.factory?.name ?? "a nearby factory"}`}
+                      aria-label={`Review request from ${partner?.name ?? "a nearby factory"}`}
                       className="text-loop-dark shrink-0 text-sm font-semibold"
                     >
                       Review →
@@ -294,16 +286,17 @@ function Home() {
           {recentDeals.length > 0 ? (
             <ul className="divide-line border-line bg-paper mt-4 divide-y rounded-xl border">
               {recentDeals.map(({ request, material, economics }) => {
-                const partner = partnerForDeal(request);
-                const mySavings = partner.isSeller
+                const { isSeller, factory: partner } = partnerOf(
+                  request,
+                  listings,
+                  factoryId,
+                );
+                const mySavings = isSeller
                   ? economics.sellerSavings
                   : economics.buyerSavings;
                 const date = new Date(
                   request.decidedAt ?? request.createdAt,
-                ).toLocaleDateString("en", {
-                  month: "short",
-                  day: "numeric",
-                });
+                ).toLocaleDateString("en", { month: "short", day: "numeric" });
                 return (
                   <li
                     key={request.id}
@@ -311,14 +304,16 @@ function Home() {
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">
-                        {partner.factory?.name ?? "Partner factory"}
+                        {partner?.name ?? "Partner factory"}
                       </p>
+
                       <div className="text-muted mt-1 flex flex-wrap items-center gap-2 text-sm">
                         <MaterialTag material={material} />
                         <span>·</span>
                         <span>{formatTonnes(economics.tonnes)}/month</span>
                       </div>
                     </div>
+
                     <div className="text-right">
                       <p className="text-loop-dark text-sm font-semibold">
                         {formatRp(mySavings)}/mo saved
@@ -377,7 +372,7 @@ function Home() {
                     <MaterialTag material={listing.material} />
                   </div>
                   <p className="text-muted mt-2 text-sm">
-                    {formatTonnes(listing.tonnesPerMonth)}/month ·{" "}
+                    {formatTonnes(remainingTonnes(listing, requests))}/month ·{" "}
                     {matches.length} match{matches.length === 1 ? "" : "es"}
                   </p>
                   {matches[0] ? (
@@ -389,7 +384,7 @@ function Home() {
                     </p>
                   ) : (
                     <p className="text-muted mt-1 text-sm">
-                      No matches yet — check back later
+                      No matches yet. Check back later.
                     </p>
                   )}
                 </div>
@@ -427,9 +422,8 @@ function Home() {
 
       <p className="text-muted border-line border-t pt-4 text-xs">
         Across Ouro: {formatTonnes(summary.monthly.tonnes)}/month diverted ·{" "}
-        {formatRp(summary.monthly.rpSaved)}/month saved ·{" "}
-        {formatRp(summary.annual.platformFee)}/year platform fees. Illustrative
-        figures.
+        {formatRp(summary.monthly.rpSaved)}/month saved, after Ouro's fee.
+        Illustrative figures.
       </p>
     </div>
   );
