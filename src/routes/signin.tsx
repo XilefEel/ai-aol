@@ -1,64 +1,146 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { DEMO_PASSWORD, accountEmail, findAccount } from "../data/accounts";
 import { FACTORIES } from "../data/factories";
-import { SEED_LISTINGS } from "../data/listings";
-import { MATERIALS } from "../data/materials";
 import { useStore } from "../store/store";
 
 export const Route = createFileRoute("/signin")({ component: SignIn });
 
-// Demo story: start as the seller, then switch to the buyer.
-const STORY: Record<string, string> = {
-  f01: "Start here: the seller",
-  f02: "Then switch to: the buyer",
-};
-
 function SignIn() {
   const signIn = useStore((s) => s.signIn);
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const picked = FACTORIES.find(
+    (f) => accountEmail(f.id) === email.trim().toLowerCase(),
+  )?.id;
+
+  const pick = (factoryId: string) => {
+    setEmail(accountEmail(factoryId));
+    setPassword(DEMO_PASSWORD);
+    setError("");
+  };
+
+  const submit = (e: React.SubmitEvent) => {
+    e.preventDefault();
+    const factory = findAccount(email, password);
+    if (!factory) {
+      setError(
+        "Email or password not recognised. Use one of the demo accounts.",
+      );
+      return;
+    }
+    signIn(factory.id);
+    navigate({ to: "/" });
+  };
 
   return (
-    <section>
-      <h1 className="max-w-2xl text-4xl leading-tight font-bold">
-        One factory's waste is another factory's input.
-      </h1>
-      <p className="text-muted mt-3 max-w-2xl">
-        Choose a factory to sign in as. Demo mode: no password, pick any
-        factory.
-      </p>
+    <section className="flex min-h-[calc(100vh-8rem)] items-center justify-center py-8">
+      <div className="w-full max-w-md">
+        <header className="mb-6 text-center">
+          <h1 className="text-4xl leading-tight font-bold">Sign in to Ouro</h1>
+          <p className="text-muted mt-2">
+            One factory's waste is another factory's input.
+          </p>
+        </header>
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {FACTORIES.map((f) => {
-          const first = SEED_LISTINGS.find((l) => l.factoryId === f.id);
-          const color = first
-            ? MATERIALS[first.material].color
-            : "var(--color-loop)";
-          return (
-            <button
-              key={f.id}
-              onClick={() => {
-                signIn(f.id);
-                navigate({ to: "/matches" });
+        <form
+          onSubmit={submit}
+          className="border-line bg-paper space-y-5 rounded-lg border p-6"
+        >
+          <div>
+            <label htmlFor="factory" className="block text-sm font-semibold">
+              Demo factory
+            </label>
+
+            <div className="relative mt-2">
+              <select
+                id="factory"
+                value={picked ?? ""}
+                onChange={(e) => {
+                  if (e.target.value) {
+                    pick(e.target.value);
+                  } else {
+                    setEmail("");
+                    setPassword("");
+                    setError("");
+                  }
+                }}
+                className="border-line bg-concrete hover:border-ink focus:border-loop focus:ring-loop/20 w-full appearance-none rounded-md border px-3 py-3 pr-10 text-sm font-medium transition-colors focus:ring-2 focus:outline-none"
+              >
+                <option value="">Choose a factory (optional)</option>
+                {FACTORIES.map((factory) => (
+                  <option key={factory.id} value={factory.id}>
+                    {factory.name}
+                  </option>
+                ))}
+              </select>
+
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                className="text-muted pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2"
+              >
+                <path
+                  d="m5 7.5 5 5 5-5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.75"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="email" className="block text-sm font-semibold">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="off"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError("");
               }}
-              className="border-line bg-paper hover:border-ink flex overflow-hidden rounded-lg border text-left transition-colors"
-            >
-              <span className="w-2 shrink-0" style={{ background: color }} />
-              <span className="p-4">
-                {STORY[f.id] && (
-                  <span className="bg-signal/40 mb-2 inline-block rounded px-2 py-0.5 text-xs font-semibold">
-                    {STORY[f.id]}
-                  </span>
-                )}
-                <span className="font-display block text-lg leading-tight font-semibold">
-                  {f.name}
-                </span>
-                <span className="text-muted block text-sm">
-                  {f.industry} · {f.city}
-                </span>
-                <span className="mt-2 block text-sm">{f.blurb}</span>
-              </span>
-            </button>
-          );
-        })}
+              className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
+              placeholder="ops@yourfactory.test"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="password" className="block text-sm font-semibold">
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              autoComplete="off"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError("");
+              }}
+              className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
+            />
+          </div>
+
+          <p role="alert" className="text-alert min-h-5 text-sm">
+            {error}
+          </p>
+
+          <button
+            type="submit"
+            className="bg-loop text-paper hover:bg-loop-dark w-full rounded-md px-4 py-3 font-semibold"
+          >
+            Sign in
+          </button>
+        </form>
       </div>
     </section>
   );
