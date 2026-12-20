@@ -1,6 +1,6 @@
 import { test, expect } from "vitest";
 import { TRANSPORT } from "../data/materials";
-import { findMatches, scoreLabel, WEIGHTS } from "./matching"; // adjust if named differently
+import { findMatches, scoreLabel, WEIGHTS } from "./matching";
 import { A, B, factory, listing, factorOf, offer, need } from "./testHelpers";
 
 test("scoring: weights sum to 100", () => {
