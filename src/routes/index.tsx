@@ -168,27 +168,27 @@ function Home() {
   return (
     <div className="space-y-8">
       <section className="grid gap-5 lg:grid-cols-[1.7fr_1fr]">
-        <div className="bg-ink text-paper rounded-xl p-6 sm:p-8">
-          <p className="text-signal text-sm font-semibold tracking-wide uppercase">
+        <div className="rounded-xl bg-ink p-6 text-paper sm:p-8">
+          <p className="text-sm font-semibold tracking-wide text-signal uppercase">
             {action.eyebrow}
           </p>
-          <h1 className="font-display mt-3 max-w-2xl text-3xl leading-tight font-bold sm:text-4xl">
+          <h1 className="mt-3 max-w-2xl font-display text-3xl leading-tight font-bold sm:text-4xl">
             {action.title}
           </h1>
-          <p className="text-paper/75 mt-3 max-w-xl">{action.description}</p>
+          <p className="mt-3 max-w-xl text-paper/75">{action.description}</p>
           <ActionLink action={action} />
         </div>
 
-        <div className="border-line bg-paper divide-line grid grid-cols-2 divide-x overflow-hidden rounded-xl border">
+        <div className="grid grid-cols-2 divide-x divide-line overflow-hidden rounded-xl border border-line bg-paper">
           <div className="p-5">
-            <p className="text-muted text-sm">Open listings</p>
-            <p className="font-display mt-1 text-3xl font-bold">
+            <p className="text-sm text-muted">Open listings</p>
+            <p className="mt-1 font-display text-3xl font-bold">
               {openListings.length}
             </p>
           </div>
           <div className="p-5">
-            <p className="text-muted text-sm">Accepted deals</p>
-            <p className="font-display mt-1 text-3xl font-bold">
+            <p className="text-sm text-muted">Accepted deals</p>
+            <p className="mt-1 font-display text-3xl font-bold">
               {myDeals.length}
             </p>
           </div>
@@ -199,17 +199,17 @@ function Home() {
         <section>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="text-muted text-sm font-semibold tracking-wide uppercase">
+              <p className="text-sm font-semibold tracking-wide text-muted uppercase">
                 Needs a response
               </p>
-              <h2 className="font-display mt-1 text-2xl font-bold">
+              <h2 className="mt-1 font-display text-2xl font-bold">
                 Requests waiting for you
               </h2>
             </div>
             {incoming.length > 0 && (
               <Link
                 to="/listings"
-                className="text-loop-dark shrink-0 text-sm font-semibold underline"
+                className="shrink-0 text-sm font-semibold text-loop-dark underline"
               >
                 Review all
               </Link>
@@ -217,7 +217,7 @@ function Home() {
           </div>
 
           {incoming.length > 0 ? (
-            <ul className="divide-line border-line bg-paper mt-4 divide-y rounded-xl border">
+            <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-paper">
               {incoming.slice(0, 3).map((request) => {
                 const {
                   offer,
@@ -230,14 +230,14 @@ function Home() {
 
                 return (
                   <li key={request.id} className="flex items-center gap-3 p-4">
-                    <span className="bg-signal/40 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-signal/40 text-lg">
                       ↗
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">
                         {partner?.name ?? "A nearby factory"}
                       </p>
-                      <p className="text-muted mt-0.5 text-sm">
+                      <p className="mt-0.5 text-sm text-muted">
                         {isSeller ? "Wants to buy" : "Can supply"}{" "}
                         {offer
                           ? MATERIALS[offer.material].name.toLowerCase()
@@ -250,7 +250,7 @@ function Home() {
                     <Link
                       to="/listings"
                       aria-label={`Review request from ${partner?.name ?? "a nearby factory"}`}
-                      className="text-loop-dark shrink-0 text-sm font-semibold"
+                      className="shrink-0 text-sm font-semibold text-loop-dark"
                     >
                       Review →
                     </Link>
@@ -259,7 +259,7 @@ function Home() {
               })}
             </ul>
           ) : (
-            <div className="border-line bg-paper text-muted mt-4 rounded-xl border p-5 text-sm">
+            <div className="mt-4 rounded-xl border border-line bg-paper p-5 text-sm text-muted">
               No requests waiting. New partner requests will show up here.
             </div>
           )}
@@ -268,23 +268,23 @@ function Home() {
         <section>
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="text-muted text-sm font-semibold tracking-wide uppercase">
+              <p className="text-sm font-semibold tracking-wide text-muted uppercase">
                 Recently completed
               </p>
-              <h2 className="font-display mt-1 text-2xl font-bold">
+              <h2 className="mt-1 font-display text-2xl font-bold">
                 Your recent deals
               </h2>
             </div>
             <Link
               to="/impact"
-              className="text-loop-dark shrink-0 text-sm font-semibold underline"
+              className="shrink-0 text-sm font-semibold text-loop-dark underline"
             >
               View impact
             </Link>
           </div>
 
           {recentDeals.length > 0 ? (
-            <ul className="divide-line border-line bg-paper mt-4 divide-y rounded-xl border">
+            <ul className="mt-4 divide-y divide-line rounded-xl border border-line bg-paper">
               {recentDeals.map(({ request, material, economics }) => {
                 const { isSeller, factory: partner } = partnerOf(
                   request,
@@ -307,7 +307,7 @@ function Home() {
                         {partner?.name ?? "Partner factory"}
                       </p>
 
-                      <div className="text-muted mt-1 flex flex-wrap items-center gap-2 text-sm">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
                         <MaterialTag material={material} />
                         <span>·</span>
                         <span>{formatTonnes(economics.tonnes)}/month</span>
@@ -315,17 +315,17 @@ function Home() {
                     </div>
 
                     <div className="text-right">
-                      <p className="text-loop-dark text-sm font-semibold">
+                      <p className="text-sm font-semibold text-loop-dark">
                         {formatRp(mySavings)}/mo saved
                       </p>
-                      <p className="text-muted mt-1 text-xs">{date}</p>
+                      <p className="mt-1 text-xs text-muted">{date}</p>
                     </div>
                   </li>
                 );
               })}
             </ul>
           ) : (
-            <div className="border-line bg-paper text-muted mt-4 rounded-xl border p-5 text-sm">
+            <div className="mt-4 rounded-xl border border-line bg-paper p-5 text-sm text-muted">
               Accepted deals with {factory?.name ?? "your factory"} will appear
               here.
             </div>
@@ -336,16 +336,16 @@ function Home() {
       <section>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-muted text-sm font-semibold tracking-wide uppercase">
+            <p className="text-sm font-semibold tracking-wide text-muted uppercase">
               Opportunities
             </p>
-            <h2 className="font-display mt-1 text-2xl font-bold">
+            <h2 className="mt-1 font-display text-2xl font-bold">
               Your open listings
             </h2>
           </div>
           <Link
             to="/post"
-            className="bg-loop text-paper hover:bg-loop-dark rounded-md px-4 py-2 text-sm font-semibold"
+            className="rounded-md bg-loop px-4 py-2 text-sm font-semibold text-paper hover:bg-loop-dark"
           >
             + Post a listing
           </Link>
@@ -356,7 +356,7 @@ function Home() {
             {listingMatches.map(({ listing, matches }) => (
               <li
                 key={listing.id}
-                className="border-line bg-paper flex min-w-0 items-center gap-4 rounded-xl border p-4"
+                className="flex min-w-0 items-center gap-4 rounded-xl border border-line bg-paper p-4"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -371,7 +371,7 @@ function Home() {
                     </span>
                     <MaterialTag material={listing.material} />
                   </div>
-                  <p className="text-muted mt-2 text-sm">
+                  <p className="mt-2 text-sm text-muted">
                     {formatTonnes(remainingTonnes(listing, requests))}/month ·{" "}
                     {matches.length} match{matches.length === 1 ? "" : "es"}
                   </p>
@@ -383,7 +383,7 @@ function Home() {
                       </span>
                     </p>
                   ) : (
-                    <p className="text-muted mt-1 text-sm">
+                    <p className="mt-1 text-sm text-muted">
                       No matches yet. Check back later.
                     </p>
                   )}
@@ -391,14 +391,14 @@ function Home() {
                 {matches[0] ? (
                   <div className="flex shrink-0 flex-col items-center">
                     <MatchRing score={matches[0].score} size={48} />
-                    <span className="text-muted text-xs">top score</span>
+                    <span className="text-xs text-muted">top score</span>
                   </div>
                 ) : null}
                 <Link
                   to="/matches/$listingId"
                   params={{ listingId: listing.id }}
                   aria-label={`See ${matches.length} matches for ${MATERIALS[listing.material].name}`}
-                  className="text-loop-dark shrink-0 text-sm font-semibold"
+                  className="shrink-0 text-sm font-semibold text-loop-dark"
                 >
                   View →
                 </Link>
@@ -406,13 +406,13 @@ function Home() {
             ))}
           </ul>
         ) : (
-          <div className="border-line bg-paper mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border p-5">
-            <p className="text-muted text-sm">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-paper p-5">
+            <p className="text-sm text-muted">
               No open listings yet. Add a material to start finding partners.
             </p>
             <Link
               to="/post"
-              className="text-loop-dark text-sm font-semibold underline"
+              className="text-sm font-semibold text-loop-dark underline"
             >
               Post a listing
             </Link>
@@ -420,7 +420,7 @@ function Home() {
         )}
       </section>
 
-      <p className="text-muted border-line border-t pt-4 text-xs">
+      <p className="border-t border-line pt-4 text-xs text-muted">
         Across Ouro: {formatTonnes(summary.monthly.tonnes)}/month diverted ·{" "}
         {formatRp(summary.monthly.rpSaved)}/month saved, after Ouro's fee.
         Illustrative figures.

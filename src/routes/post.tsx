@@ -43,14 +43,14 @@ function Post() {
   return (
     <section className="max-w-xl">
       <h1 className="text-3xl font-bold">Post a listing</h1>
-      <p className="text-muted mt-1">
+      <p className="mt-1 text-muted">
         Tell Ouro what you have or what you need. You will see ranked partners
         straight away.
       </p>
 
       <form
         onSubmit={submit}
-        className="border-line bg-paper mt-6 space-y-6 rounded-lg border p-6"
+        className="mt-6 space-y-6 rounded-lg border border-line bg-paper p-6"
       >
         <div>
           <span className={label}>I am</span>
@@ -82,7 +82,7 @@ function Post() {
             id="material"
             value={material}
             onChange={(e) => setMaterial(e.target.value as MaterialId)}
-            className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
+            className="mt-2 w-full rounded-md border border-line bg-concrete px-3 py-2"
           >
             {MATERIAL_LIST.map((m) => (
               <option key={m.id} value={m.id}>
@@ -105,10 +105,10 @@ function Post() {
             step="any"
             value={tonnes}
             onChange={(e) => setTonnes(e.target.value)}
-            className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
+            className="mt-2 w-full rounded-md border border-line bg-concrete px-3 py-2"
           />
           {!valid && (
-            <p className="text-alert mt-1 text-sm">
+            <p className="mt-1 text-sm text-alert">
               Enter an amount between 0.1 and 1000 tonnes.
             </p>
           )}
@@ -148,7 +148,7 @@ function Post() {
         <button
           type="submit"
           disabled={!valid}
-          className="bg-loop text-paper hover:bg-loop-dark w-full rounded-md px-4 py-3 font-semibold disabled:opacity-50"
+          className="w-full rounded-md bg-loop px-4 py-3 font-semibold text-paper hover:bg-loop-dark disabled:opacity-50"
         >
           Post and see matches
         </button>

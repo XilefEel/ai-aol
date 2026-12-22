@@ -47,7 +47,7 @@ export function RequestCard({
           <div className="font-display text-lg leading-tight font-semibold">
             {them.name}
           </div>
-          <div className="text-muted text-sm">
+          <div className="text-sm text-muted">
             {iAmSeller
               ? `Wants to buy your ${material}`
               : `Can supply the ${material} you need`}{" "}
@@ -55,7 +55,7 @@ export function RequestCard({
           </div>
           <div className="mt-1 text-sm">
             {e.tonnes} t/month · you save{" "}
-            <span className="bg-signal/40 rounded px-1.5 font-semibold">
+            <span className="rounded bg-signal/40 px-1.5 font-semibold">
               {formatRp(mine)}
             </span>{" "}
             · {formatCo2(e.co2Avoided)} avoided
@@ -64,13 +64,13 @@ export function RequestCard({
         <div className="flex gap-2">
           <button
             onClick={() => onAccept(request)}
-            className="bg-loop text-paper hover:bg-loop-dark rounded-md px-4 py-2 text-sm font-semibold"
+            className="rounded-md bg-loop px-4 py-2 text-sm font-semibold text-paper hover:bg-loop-dark"
           >
             Accept
           </button>
           <button
             onClick={() => respond(request.id, "declined")}
-            className="border-line text-muted hover:border-ink hover:text-ink rounded-md border px-4 py-2 text-sm font-semibold"
+            className="rounded-md border border-line px-4 py-2 text-sm font-semibold text-muted hover:border-ink hover:text-ink"
           >
             Decline
           </button>

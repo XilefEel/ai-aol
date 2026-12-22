@@ -28,7 +28,7 @@
     background: var(--color-concrete);
   }
   body {
-    @apply bg-concrete text-ink font-sans antialiased;
+    @apply bg-concrete font-sans text-ink antialiased;
   }
   h1,
   h2,

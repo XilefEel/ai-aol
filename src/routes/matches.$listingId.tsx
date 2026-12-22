@@ -61,7 +61,7 @@ function Matches() {
             key={l.id}
             to="/matches/$listingId"
             params={{ listingId: l.id }}
-            className="border-line bg-paper hover:border-ink rounded-md border px-3 py-2 text-sm"
+            className="rounded-md border border-line bg-paper px-3 py-2 text-sm hover:border-ink"
             activeProps={{
               className: "border-ink bg-ink text-paper hover:border-ink",
             }}
@@ -72,13 +72,13 @@ function Matches() {
         ))}
       </div>
 
-      <p className="text-muted mt-5 flex flex-wrap items-center gap-3">
+      <p className="mt-5 flex flex-wrap items-center gap-3 text-muted">
         <MaterialTag material={source.material} /> {describe(source)}
       </p>
 
       <div className="mt-6">
         {result.matches.length ? (
-          <ol className="divide-line border-line bg-paper divide-y rounded-lg border">
+          <ol className="divide-y divide-line rounded-lg border border-line bg-paper">
             {result.matches.map((m, i) => (
               <MatchRow
                 key={m.partnerListing.id}
@@ -98,13 +98,13 @@ function Matches() {
 
       {result.excluded.length > 0 && (
         <div className="mt-6">
-          <h2 className="text-muted text-sm font-semibold tracking-wide uppercase">
+          <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">
             Filtered out
           </h2>
-          <ul className="text-muted mt-2 space-y-1 text-sm">
+          <ul className="mt-2 space-y-1 text-sm text-muted">
             {result.excluded.map((e) => (
               <li key={e.listing.id}>
-                <span className="text-ink font-medium">{e.factory.name}</span>:{" "}
+                <span className="font-medium text-ink">{e.factory.name}</span>:{" "}
                 {whyBlocked(e, source)}
               </li>
             ))}

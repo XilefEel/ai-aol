@@ -83,7 +83,7 @@ function Listings() {
         <h1 className="text-3xl font-bold">My listings</h1>
         <Link
           to="/post"
-          className="bg-loop text-paper hover:bg-loop-dark rounded-md px-4 py-2 text-sm font-semibold"
+          className="rounded-md bg-loop px-4 py-2 text-sm font-semibold text-paper hover:bg-loop-dark"
         >
           Post a listing
         </Link>
@@ -100,7 +100,7 @@ function Listings() {
             />
           )}
           {incoming.length ? (
-            <ul className="divide-line border-line bg-paper divide-y rounded-lg border">
+            <ul className="divide-y divide-line rounded-lg border border-line bg-paper">
               {incoming.map((r) => (
                 <RequestCard key={r.id} request={r} onAccept={accept} />
               ))}
@@ -116,7 +116,7 @@ function Listings() {
 
       <div>
         <h2 className="text-xl font-semibold">Your listings</h2>
-        <ul className="divide-line border-line bg-paper mt-3 divide-y rounded-lg border">
+        <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-paper">
           {mine.map((l) => (
             <ListingCard key={l.id} listing={l} />
           ))}
@@ -126,7 +126,7 @@ function Listings() {
       {history.length > 0 && (
         <div>
           <h2 className="text-xl font-semibold">Request history</h2>
-          <ul className="divide-line border-line bg-paper mt-3 divide-y rounded-lg border">
+          <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-paper">
             {history.map((r) => {
               const { other, factory } = partnerOf(r);
               return (

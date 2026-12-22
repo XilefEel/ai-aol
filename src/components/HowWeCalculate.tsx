@@ -13,23 +13,23 @@ export function HowWeCalculate() {
     "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted";
   const td = "px-3 py-2 whitespace-nowrap";
   return (
-    <section className="border-line bg-paper rounded-lg border p-6">
+    <section className="rounded-lg border border-line bg-paper p-6">
       <h2 className="text-2xl font-bold">How we calculate this</h2>
-      <p className="bg-signal/40 mt-2 rounded-md px-3 py-2 text-sm font-medium">
+      <p className="mt-2 rounded-md bg-signal/40 px-3 py-2 text-sm font-medium">
         {ASSUMPTION_NOTE}
       </p>
 
       <div className="mt-5 grid gap-6 md:grid-cols-3">
         <div>
           <h3 className="font-semibold">Tonnes diverted</h3>
-          <p className="text-muted mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted">
             The smaller of the quantity offered and the quantity needed, per
             month. A year is 12 months. Only accepted matches count.
           </p>
         </div>
         <div>
           <h3 className="font-semibold">Rp saved</h3>
-          <p className="text-muted mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted">
             Seller: avoided disposal cost plus the price the buyer pays, minus
             Ouro's {Math.round(PLATFORM_FEE_RATE * 100)}% fee. Buyer: virgin
             price minus the price they pay, minus transport (
@@ -40,7 +40,7 @@ export function HowWeCalculate() {
         </div>
         <div>
           <h3 className="font-semibold">CO₂ avoided</h3>
-          <p className="text-muted mt-1 text-sm">
+          <p className="mt-1 text-sm text-muted">
             Virgin production emissions, minus reprocessing, plus the disposal
             emissions avoided, minus transport ({TRANSPORT.co2KgPerTonneKm} kg
             CO₂ per tonne-km). Never below zero. Baseline: the waste would
@@ -51,7 +51,7 @@ export function HowWeCalculate() {
 
       <h3 className="mt-6 font-semibold">Assumptions by material</h3>
 
-      <div className="border-line mt-2 overflow-x-auto rounded-md border">
+      <div className="mt-2 overflow-x-auto rounded-md border border-line">
         <table className="w-full text-sm">
           <thead className="bg-concrete">
             <tr>
@@ -64,7 +64,7 @@ export function HowWeCalculate() {
               <th className={th}>Avoided disposal kg CO₂/t</th>
             </tr>
           </thead>
-          <tbody className="divide-line divide-y">
+          <tbody className="divide-y divide-line">
             {MATERIAL_LIST.map((m) => (
               <tr key={m.id}>
                 <td className={td}>
@@ -98,7 +98,7 @@ export function HowWeCalculate() {
         </table>
       </div>
 
-      <ul className="text-muted mt-4 space-y-1 text-sm">
+      <ul className="mt-4 space-y-1 text-sm text-muted">
         <li>
           Distance is straight-line km times {TRANSPORT.roadFactor} to estimate
           road km. Matches beyond {TRANSPORT.maxKm} km are filtered out.

@@ -25,12 +25,12 @@ export function AcceptedBanner({
   return (
     <div
       role="status"
-      className="border-loop bg-paper mb-4 flex flex-wrap items-center gap-6 rounded-lg border-2 p-5"
+      className="mb-4 flex flex-wrap items-center gap-6 rounded-lg border-2 border-loop bg-paper p-5"
     >
       <ClosingRing />
       <div className="min-w-56 flex-1">
         <h3 className="text-2xl font-bold">Loop closed with {c.partner}</h3>
-        <p className="text-muted mt-1">
+        <p className="mt-1 text-muted">
           {c.tonnesPerMonth.toLocaleString("id-ID", {
             maximumFractionDigits: 1,
           })}{" "}
@@ -50,7 +50,7 @@ export function AcceptedBanner({
           <div>
             <div className={label}>Rp saved per year</div>
             <div className={stat}>
-              <span className="bg-signal/40 rounded px-1">
+              <span className="rounded bg-signal/40 px-1">
                 <CountUp
                   from={c.before.rpSaved}
                   to={c.after.rpSaved}
@@ -71,12 +71,12 @@ export function AcceptedBanner({
           </div>
         </div>
         <div className="mt-4 flex items-center gap-4 text-sm">
-          <Link to="/impact" className="text-loop-dark font-semibold underline">
+          <Link to="/impact" className="font-semibold text-loop-dark underline">
             See the full impact
           </Link>
           <button
             onClick={onDismiss}
-            className="text-muted hover:text-ink underline"
+            className="text-muted underline hover:text-ink"
           >
             Dismiss
           </button>

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/matches/")({
   component: () => (
     <EmptyState title="No open listings">
       This factory has no open listings, so there is nothing to match yet.{" "}
-      <Link to="/post" className="text-loop-dark font-semibold underline">
+      <Link to="/post" className="font-semibold text-loop-dark underline">
         Post a listing
       </Link>{" "}
       to see ranked partners.

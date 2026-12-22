@@ -1,44 +1,45 @@
 /** Waste goes one way, value comes back: the loop that Ouro closes. */
+const Factory = ({
+  x,
+  label,
+  sub,
+}: {
+  x: number;
+  label: string;
+  sub: string;
+}) => (
+  <g transform={`translate(${x} 40)`}>
+    <path
+      d="M0 80 V30 L22 18 V30 L44 18 V30 L66 18 V80 Z"
+      fill="var(--color-ink)"
+    />
+    <rect x="52" y="0" width="8" height="26" fill="var(--color-ink)" />
+    <rect x="12" y="50" width="10" height="10" fill="var(--color-concrete)" />
+    <rect x="30" y="50" width="10" height="10" fill="var(--color-concrete)" />
+    <rect x="48" y="50" width="10" height="10" fill="var(--color-concrete)" />
+    <text
+      x="33"
+      y="104"
+      textAnchor="middle"
+      fontSize="13"
+      fontWeight="600"
+      fill="var(--color-ink)"
+    >
+      {label}
+    </text>
+    <text
+      x="33"
+      y="120"
+      textAnchor="middle"
+      fontSize="12"
+      fill="var(--color-muted)"
+    >
+      {sub}
+    </text>
+  </g>
+);
+
 export function LoopVisual() {
-  const Factory = ({
-    x,
-    label,
-    sub,
-  }: {
-    x: number;
-    label: string;
-    sub: string;
-  }) => (
-    <g transform={`translate(${x} 40)`}>
-      <path
-        d="M0 80 V30 L22 18 V30 L44 18 V30 L66 18 V80 Z"
-        fill="var(--color-ink)"
-      />
-      <rect x="52" y="0" width="8" height="26" fill="var(--color-ink)" />
-      <rect x="12" y="50" width="10" height="10" fill="var(--color-concrete)" />
-      <rect x="30" y="50" width="10" height="10" fill="var(--color-concrete)" />
-      <rect x="48" y="50" width="10" height="10" fill="var(--color-concrete)" />
-      <text
-        x="33"
-        y="104"
-        textAnchor="middle"
-        fontSize="13"
-        fontWeight="600"
-        fill="var(--color-ink)"
-      >
-        {label}
-      </text>
-      <text
-        x="33"
-        y="120"
-        textAnchor="middle"
-        fontSize="12"
-        fill="var(--color-muted)"
-      >
-        {sub}
-      </text>
-    </g>
-  );
   return (
     <svg
       viewBox="0 0 440 170"

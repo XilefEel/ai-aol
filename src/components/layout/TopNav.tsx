@@ -48,12 +48,12 @@ export function TopNav({ signedIn }: { signedIn: boolean }) {
   const waiting = getIncoming(listings, requests, factoryId).length;
 
   return (
-    <header className="border-line bg-paper border-b">
+    <header className="border-b border-line bg-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-8">
           <Link
             to="/"
-            className="font-display flex items-center gap-2 text-xl font-bold"
+            className="flex items-center gap-2 font-display text-xl font-bold"
           >
             <Logo /> Ouro
           </Link>
@@ -73,7 +73,7 @@ export function TopNav({ signedIn }: { signedIn: boolean }) {
                 >
                   {n.label}
                   {n.to === "/listings" && waiting > 0 && (
-                    <span className="bg-signal text-ink ml-1.5 rounded-full px-1.5 py-0.5 text-xs font-bold">
+                    <span className="ml-1.5 rounded-full bg-signal px-1.5 py-0.5 text-xs font-bold text-ink">
                       {waiting}
                     </span>
                   )}

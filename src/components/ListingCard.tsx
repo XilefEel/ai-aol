@@ -23,7 +23,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
       </span>
       <div className="min-w-48 flex-1">
         <MaterialTag material={listing.material} />
-        <div className="text-muted text-sm">
+        <div className="text-sm text-muted">
           {left < listing.tonnesPerMonth
             ? `${left} of ${listing.tonnesPerMonth} t per month still available`
             : `${listing.tonnesPerMonth} t per month`}{" "}
@@ -35,7 +35,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
           <Link
             to="/matches/$listingId"
             params={{ listingId: listing.id }}
-            className="text-loop-dark font-semibold underline"
+            className="font-semibold text-loop-dark underline"
           >
             See matches
           </Link>
@@ -43,7 +43,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
             <span className="flex items-center gap-2">
               <button
                 onClick={() => closeListing(listing.id)}
-                className="bg-alert text-paper rounded-md px-2 py-1 font-semibold"
+                className="rounded-md bg-alert px-2 py-1 font-semibold text-paper"
               >
                 Close it
               </button>
@@ -57,14 +57,14 @@ export function ListingCard({ listing }: { listing: Listing }) {
           ) : (
             <button
               onClick={() => setConfirming(true)}
-              className="text-muted hover:text-ink underline"
+              className="text-muted underline hover:text-ink"
             >
               Close listing
             </button>
           )}
         </div>
       ) : (
-        <span className="text-muted text-sm font-semibold">
+        <span className="text-sm font-semibold text-muted">
           {listing.status === "filled" ? "Filled" : "Closed"}
         </span>
       )}

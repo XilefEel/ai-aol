@@ -1,5 +1,10 @@
 export type MaterialId =
-  "wood" | "plastic" | "metal" | "textile" | "paper" | "oil";
+  | "wood"
+  | "plastic"
+  | "metal"
+  | "textile"
+  | "paper"
+  | "oil";
 export type Condition = "clean" | "sorted" | "mixed";
 export type Side = "offering" | "needing";
 export type ListingStatus = "open" | "closed" | "filled";

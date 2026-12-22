@@ -41,14 +41,14 @@ function SignIn() {
       <div className="w-full max-w-md">
         <header className="mb-6 text-center">
           <h1 className="text-4xl leading-tight font-bold">Sign in to Ouro</h1>
-          <p className="text-muted mt-2">
+          <p className="mt-2 text-muted">
             One factory's waste is another factory's input.
           </p>
         </header>
 
         <form
           onSubmit={submit}
-          className="border-line bg-paper space-y-5 rounded-lg border p-6"
+          className="space-y-5 rounded-lg border border-line bg-paper p-6"
         >
           <div>
             <label htmlFor="factory" className="block text-sm font-semibold">
@@ -68,7 +68,7 @@ function SignIn() {
                     setError("");
                   }
                 }}
-                className="border-line bg-concrete hover:border-ink focus:border-loop focus:ring-loop/20 w-full appearance-none rounded-md border px-3 py-3 pr-10 text-sm font-medium transition-colors focus:ring-2 focus:outline-none"
+                className="w-full appearance-none rounded-md border border-line bg-concrete px-3 py-3 pr-10 text-sm font-medium transition-colors hover:border-ink focus:border-loop focus:ring-2 focus:ring-loop/20 focus:outline-none"
               >
                 <option value="">Choose a factory (optional)</option>
                 {FACTORIES.map((factory) => (
@@ -82,7 +82,7 @@ function SignIn() {
                 aria-hidden="true"
                 viewBox="0 0 20 20"
                 fill="none"
-                className="text-muted pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-muted"
               >
                 <path
                   d="m5 7.5 5 5 5-5"
@@ -108,7 +108,7 @@ function SignIn() {
                 setEmail(e.target.value);
                 setError("");
               }}
-              className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
+              className="mt-2 w-full rounded-md border border-line bg-concrete px-3 py-2"
               placeholder="ops@yourfactory.test"
             />
           </div>
@@ -126,17 +126,17 @@ function SignIn() {
                 setPassword(e.target.value);
                 setError("");
               }}
-              className="border-line bg-concrete mt-2 w-full rounded-md border px-3 py-2"
+              className="mt-2 w-full rounded-md border border-line bg-concrete px-3 py-2"
             />
           </div>
 
-          <p role="alert" className="text-alert min-h-5 text-sm">
+          <p role="alert" className="min-h-5 text-sm text-alert">
             {error}
           </p>
 
           <button
             type="submit"
-            className="bg-loop text-paper hover:bg-loop-dark w-full rounded-md px-4 py-3 font-semibold"
+            className="w-full rounded-md bg-loop px-4 py-3 font-semibold text-paper hover:bg-loop-dark"
           >
             Sign in
           </button>

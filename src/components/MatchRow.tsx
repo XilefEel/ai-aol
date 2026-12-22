@@ -32,26 +32,26 @@ export function MatchRow({
     action = (
       <button
         onClick={() => requestContact(source.id, match.partnerListing.id)}
-        className="bg-loop text-paper hover:bg-loop-dark rounded-md px-4 py-2 text-sm font-semibold"
+        className="rounded-md bg-loop px-4 py-2 text-sm font-semibold text-paper hover:bg-loop-dark"
       >
         Request contact
       </button>
     );
   } else if (req.status === "accepted") {
     action = (
-      <span className="bg-loop/15 text-loop-dark rounded-md px-3 py-2 text-sm font-semibold">
+      <span className="rounded-md bg-loop/15 px-3 py-2 text-sm font-semibold text-loop-dark">
         Accepted
       </span>
     );
   } else if (req.requestedBy === myFactoryId) {
     action = (
-      <span className="border-line text-muted rounded-md border px-3 py-2 text-sm font-semibold">
+      <span className="rounded-md border border-line px-3 py-2 text-sm font-semibold text-muted">
         Requested
       </span>
     );
   } else {
     action = (
-      <span className="bg-signal/40 rounded-md px-3 py-2 text-sm font-semibold">
+      <span className="rounded-md bg-signal/40 px-3 py-2 text-sm font-semibold">
         They asked you
       </span>
     );
@@ -60,7 +60,7 @@ export function MatchRow({
   return (
     <li className="p-4">
       <div className="flex flex-wrap items-center gap-4">
-        <span className="font-display text-muted w-6 text-2xl font-bold">
+        <span className="w-6 font-display text-2xl font-bold text-muted">
           {rank}
         </span>
 
@@ -71,14 +71,14 @@ export function MatchRow({
             {f.name}
           </div>
 
-          <div className="text-muted text-sm">
+          <div className="text-sm text-muted">
             {match.label} · {f.city} · {formatKm(match.distanceKm)} ·{" "}
             {formatTonnes(e.tonnes)}/month
           </div>
 
           <div className="mt-1 text-sm">
             You save{" "}
-            <span className="bg-signal/40 rounded px-1.5 font-semibold">
+            <span className="rounded bg-signal/40 px-1.5 font-semibold">
               {formatRp(myGain)}
             </span>{" "}
             · they save {formatRp(theirGain)} · {formatCo2(e.co2Avoided)}{" "}
@@ -90,7 +90,7 @@ export function MatchRow({
           <button
             onClick={() => setOpen(!open)}
             aria-expanded={open}
-            className="text-muted hover:text-ink text-sm underline"
+            className="text-sm text-muted underline hover:text-ink"
           >
             {open ? "Hide score" : "Why this score?"}
           </button>
@@ -99,7 +99,7 @@ export function MatchRow({
       </div>
 
       {open && (
-        <div className="bg-concrete mt-4 rounded-md p-4">
+        <div className="mt-4 rounded-md bg-concrete p-4">
           <ScoreBreakdown factors={match.factors} />
         </div>
       )}

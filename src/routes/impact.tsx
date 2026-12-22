@@ -41,13 +41,13 @@ function Impact() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold">Impact</h1>
-          <p className="text-muted mt-1">
+          <p className="mt-1 text-muted">
             Counted from accepted matches only. Savings are after Ouro's fee.
             Illustrative assumptions, not measured data.
           </p>
         </div>
         <div
-          className="border-line bg-paper flex rounded-md border p-1 text-sm font-semibold"
+          className="flex rounded-md border border-line bg-paper p-1 text-sm font-semibold"
           role="radiogroup"
           aria-label="Period"
         >
@@ -73,7 +73,7 @@ function Impact() {
         <>
           <div className="grid gap-4 md:grid-cols-3">
             <div className={stat}>
-              <div className="text-muted text-sm font-semibold">
+              <div className="text-sm font-semibold text-muted">
                 Tonnes diverted from disposal
               </div>
 
@@ -81,23 +81,23 @@ function Impact() {
             </div>
 
             <div className={stat}>
-              <div className="text-muted text-sm font-semibold">Rp saved</div>
+              <div className="text-sm font-semibold text-muted">Rp saved</div>
 
               <div className={`${big}`}>
-                <span className="bg-signal/40 rounded px-1.5">
+                <span className="rounded bg-signal/40 px-1.5">
                   {formatRp(totals.rpSaved)}
                 </span>
               </div>
             </div>
 
             <div className={stat}>
-              <div className="text-muted text-sm font-semibold">
+              <div className="text-sm font-semibold text-muted">
                 CO₂ avoided
               </div>
 
               <div className={big}>{formatCo2(totals.co2Kg)}</div>
 
-              <div className="text-muted mt-2 text-sm">
+              <div className="mt-2 text-sm text-muted">
                 Over a year, about the emissions of{" "}
                 {Math.round(summary.carsEquivalent).toLocaleString("id-ID")}{" "}
                 cars.
@@ -106,21 +106,21 @@ function Impact() {
           </div>
 
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="border-ink rounded-full border px-3 py-1">
+            <span className="rounded-full border border-ink px-3 py-1">
               SDG 12 · Responsible consumption and production
             </span>
 
-            <span className="border-ink rounded-full border px-3 py-1">
+            <span className="rounded-full border border-ink px-3 py-1">
               SDG 13 · Climate action
             </span>
           </div>
 
-          <div className="border-line bg-paper rounded-lg border p-5">
+          <div className="rounded-lg border border-line bg-paper p-5">
             <h2 className="text-xl font-semibold">
               Tonnes diverted by material
             </h2>
 
-            <p className="text-muted mb-3 text-sm">
+            <p className="mb-3 text-sm text-muted">
               Per {period}. Hover a bar for savings and CO₂.
             </p>
             <ImpactChart data={chart} />
@@ -129,7 +129,7 @@ function Impact() {
           <div>
             <h2 className="text-xl font-semibold">Accepted deals</h2>
 
-            <ul className="divide-line border-line bg-paper mt-3 divide-y rounded-lg border">
+            <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-paper">
               {summary.deals.map((d) => (
                 <li
                   key={d.request.id}

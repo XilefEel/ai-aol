@@ -6,9 +6,9 @@ export function EmptyState({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="border-line bg-paper rounded-lg border border-dashed p-8">
+    <div className="rounded-lg border border-dashed border-line bg-paper p-8">
       <h2 className="text-xl font-semibold">{title}</h2>
-      {children && <div className="text-muted mt-2">{children}</div>}
+      {children && <div className="mt-2 text-muted">{children}</div>}
     </div>
   );
 }

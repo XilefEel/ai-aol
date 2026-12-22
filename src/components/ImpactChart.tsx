@@ -28,7 +28,7 @@ function ChartTip({
   if (!active || !payload?.length) return null;
   const r = payload[0].payload;
   return (
-    <div className="border-line bg-paper rounded-md border p-3 text-sm shadow-sm">
+    <div className="rounded-md border border-line bg-paper p-3 text-sm shadow-sm">
       <div className="font-semibold">{r.name}</div>
       <div>
         {r.tonnes.toLocaleString("id-ID", { maximumFractionDigits: 1 })} t

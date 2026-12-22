@@ -12,14 +12,14 @@ export function ScoreBreakdown({ factors }: { factors: FactorScore[] }) {
             </span>
           </div>
 
-          <div className="bg-line mt-1 h-2 rounded-full">
+          <div className="mt-1 h-2 rounded-full bg-line">
             <div
-              className="bg-loop h-2 rounded-full"
+              className="h-2 rounded-full bg-loop"
               style={{ width: `${Math.round(f.ratio * 100)}%` }}
             />
           </div>
 
-          <div className="text-muted mt-1 text-xs">{f.note}</div>
+          <div className="mt-1 text-xs text-muted">{f.note}</div>
         </div>
       ))}
     </div>
