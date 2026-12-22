@@ -35,7 +35,6 @@ function Matches() {
     [source, listings, requests],
   );
 
-  // Not yours (e.g. after switching factory) or closed: go back to your own first listing.
   if (
     !source ||
     !result ||

@@ -1,4 +1,3 @@
-/** Score ring: the loop closes more the better the match (92 is almost a full circle). */
 export function MatchRing({
   score,
   size = 64,

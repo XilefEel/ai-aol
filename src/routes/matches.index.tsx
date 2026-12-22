@@ -3,7 +3,6 @@ import { EmptyState } from "../components/EmptyState";
 import { useStore } from "../store/store";
 
 export const Route = createFileRoute("/matches/")({
-  // Jump straight to the signed-in factory's first open listing.
   beforeLoad: () => {
     const { listings, currentFactoryId } = useStore.getState();
     const first = listings.find(

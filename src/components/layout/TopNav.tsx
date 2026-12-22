@@ -3,7 +3,6 @@ import { getIncoming, useStore } from "../../store/store";
 import { FactoryMenu } from "./FactoryMenu";
 
 function Logo() {
-  // Open ring: the loop that closes when a match is accepted
   return (
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
       <circle
@@ -29,7 +28,6 @@ function Logo() {
   );
 }
 
-// Add each link here as its route is built (matches, post, listings, impact).
 const NAV: {
   to: "/" | "/matches" | "/post" | "/listings" | "/impact";
   label: string;

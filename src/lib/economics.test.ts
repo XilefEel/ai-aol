@@ -3,9 +3,6 @@ import { MATERIALS, TRANSPORT, PLATFORM_FEE_RATE } from "../data/materials";
 import { dealEconomics } from "./calculations";
 import { WOOD } from "./testHelpers";
 
-// Anchors assume the current materials.ts values:
-// wood disposal 350,000/t, virgin 2,000,000/t, secondary 55%, fee 4%,
-// transport Rp 3,000/t-km. If you change those, update these numbers.
 const e = dealEconomics(WOOD, 6, 6, 40);
 
 test("economics: seller gets disposal avoided and revenue in the worked example", () => {
@@ -42,16 +39,17 @@ test.each([0.5, 0.6, 0.7])(
   "economics: secondary price share %s only moves money between parties (for test.each)",
   (share) => {
     const x = dealEconomics({ ...WOOD, secondaryPriceShare: share }, 6, 6, 40);
-    // disposal avoided + virgin purchase avoided - transport
+
     const expected =
       6 * WOOD.disposalCostPerTonne + 6 * WOOD.virginPricePerTonne - 720_000;
+
     expect(x.totalSavings + x.platformFee).toBeCloseTo(expected, 0);
   },
 );
 
 test("economics: CO2 avoided is gross emissions minus transport emissions", () => {
-  expect(e.co2Gross).toBeCloseTo(3_840, 5); // 6 * (300 - 60 + 400)
-  expect(e.co2Transport).toBeCloseTo(24, 5); // 6 * 40 * 0.1
+  expect(e.co2Gross).toBeCloseTo(3_840, 5);
+  expect(e.co2Transport).toBeCloseTo(24, 5);
   expect(e.co2Avoided).toBeCloseTo(3_816, 5);
 });
 

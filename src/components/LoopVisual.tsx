@@ -1,4 +1,3 @@
-/** Waste goes one way, value comes back: the loop that Ouro closes. */
 const Factory = ({
   x,
   label,

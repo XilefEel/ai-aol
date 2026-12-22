@@ -20,7 +20,6 @@ export interface Factory {
   blurb: string;
 }
 
-/** All per-tonne values are ILLUSTRATIVE assumptions, not measured data. */
 export interface MaterialInfo {
   id: MaterialId;
   name: string;

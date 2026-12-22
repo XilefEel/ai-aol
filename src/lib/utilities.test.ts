@@ -1,7 +1,7 @@
 import { test, expect } from "vitest";
 import type { MatchResult } from "../types";
 import { TRANSPORT } from "../data/materials";
-import { findMatches, noMatchHint } from "./matching"; // adjust if named differently
+import { findMatches, noMatchHint } from "./matching";
 import { remainingTonnes, commitTonnes } from "./capacity";
 import { distanceKm } from "./distance";
 import { A, B, listing, request, offer, need } from "./testHelpers";

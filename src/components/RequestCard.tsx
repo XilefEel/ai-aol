@@ -7,7 +7,6 @@ import { formatCo2, formatKm, formatRp } from "../lib/format";
 import { getFactory, useStore } from "../store/store";
 import type { DealRequest } from "../types";
 
-/** A pending request from another factory, with Accept and Decline. */
 export function RequestCard({
   request,
   onAccept,
@@ -47,12 +46,14 @@ export function RequestCard({
           <div className="font-display text-lg leading-tight font-semibold">
             {them.name}
           </div>
+
           <div className="text-sm text-muted">
             {iAmSeller
               ? `Wants to buy your ${material}`
               : `Can supply the ${material} you need`}{" "}
             · {them.city} · {formatKm(km)}
           </div>
+
           <div className="mt-1 text-sm">
             {e.tonnes} t/month · you save{" "}
             <span className="rounded bg-signal/40 px-1.5 font-semibold">
@@ -61,6 +62,7 @@ export function RequestCard({
             · {formatCo2(e.co2Avoided)} avoided
           </div>
         </div>
+
         <div className="flex gap-2">
           <button
             onClick={() => onAccept(request)}

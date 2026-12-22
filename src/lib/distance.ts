@@ -3,7 +3,6 @@ import { TRANSPORT } from "../data/materials";
 
 const R = 6371;
 
-/** Road distance estimate: haversine straight-line km x road factor. */
 export function distanceKm(
   a: Pick<Factory, "lat" | "lng">,
   b: Pick<Factory, "lat" | "lng">,

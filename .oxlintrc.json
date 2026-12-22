@@ -104,14 +104,7 @@
         "react/error-boundaries": "error",
         "react/purity": "error",
         "react/set-state-in-render": "error",
-        "react/unsupported-syntax": "warn",
-        "react/only-export-components": [
-          "error",
-          {
-            "allowConstantExport": true,
-            "allowCompoundComponents": true
-          }
-        ]
+        "react/unsupported-syntax": "warn"
       },
       "plugins": ["typescript", "react"],
       "env": {

@@ -30,9 +30,9 @@ export function dealEconomics(
   const sellerRevenue = tonnes * secondaryPrice;
   const buyerGrossSaving =
     tonnes * (material.virginPricePerTonne - secondaryPrice);
-  const transportCost = tonnes * km * TRANSPORT.costPerTonneKm; // paid by the buyer
+  const transportCost = tonnes * km * TRANSPORT.costPerTonneKm;
 
-  const platformFee = tonnes * secondaryPrice * PLATFORM_FEE_RATE; // paid by the seller, out of their revenue
+  const platformFee = tonnes * secondaryPrice * PLATFORM_FEE_RATE;
 
   const co2Gross =
     tonnes *
@@ -87,7 +87,6 @@ export interface ImpactSummary {
   carsEquivalent: number; // annual CO2 / avg car-year
 }
 
-/** Impact counts ACCEPTED requests only. */
 export function impactSummary(
   requests: DealRequest[],
   listings: Listing[],

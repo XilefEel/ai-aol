@@ -31,7 +31,7 @@ function Listings() {
   const mineIds = new Set(mine.map((l) => l.id));
   const incoming = getIncoming(listings, requests, factoryId);
   const incomingIds = new Set(incoming.map((r) => r.id));
-  // Everything else involving my listings: requests I sent, and deals already decided.
+
   const history = requests.filter(
     (r) =>
       (mineIds.has(r.offerListingId) || mineIds.has(r.needListingId)) &&
@@ -47,7 +47,6 @@ function Listings() {
     return { other, factory: FACTORIES.find((f) => f.id === other?.factoryId) };
   };
 
-  // The store decides whether the request can be accepted and how much is committed.
   function accept(r: DealRequest) {
     const offer = listings.find((l) => l.id === r.offerListingId);
     const need = listings.find((l) => l.id === r.needListingId);

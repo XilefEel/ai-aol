@@ -9,8 +9,8 @@ export interface Celebration {
   partner: string;
   material: string;
   tonnesPerMonth: number;
-  before: Totals; // annual impact before this deal
-  after: Totals; // annual impact with this deal
+  before: Totals;
+  after: Totals;
 }
 
 export function AcceptedBanner({
@@ -28,14 +28,17 @@ export function AcceptedBanner({
       className="mb-4 flex flex-wrap items-center gap-6 rounded-lg border-2 border-loop bg-paper p-5"
     >
       <ClosingRing />
+
       <div className="min-w-56 flex-1">
         <h3 className="text-2xl font-bold">Loop closed with {c.partner}</h3>
+
         <p className="mt-1 text-muted">
           {c.tonnesPerMonth.toLocaleString("id-ID", {
             maximumFractionDigits: 1,
           })}{" "}
           t a month of {c.material.toLowerCase()} now has a home.
         </p>
+
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
             <div className={label}>Tonnes per year</div>
@@ -47,6 +50,7 @@ export function AcceptedBanner({
               />
             </div>
           </div>
+
           <div>
             <div className={label}>Rp saved per year</div>
             <div className={stat}>
@@ -59,6 +63,7 @@ export function AcceptedBanner({
               </span>
             </div>
           </div>
+
           <div>
             <div className={label}>CO₂ avoided per year</div>
             <div className={stat}>
@@ -70,10 +75,12 @@ export function AcceptedBanner({
             </div>
           </div>
         </div>
+
         <div className="mt-4 flex items-center gap-4 text-sm">
           <Link to="/impact" className="font-semibold text-loop-dark underline">
             See the full impact
           </Link>
+
           <button
             onClick={onDismiss}
             className="text-muted underline hover:text-ink"

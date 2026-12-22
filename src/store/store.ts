@@ -85,8 +85,10 @@ export const useStore = create<Store>()(
         const a = listings.find((l) => l.id === sourceId);
         const b = listings.find((l) => l.id === partnerId);
         if (!a || !b || !currentFactoryId) return;
+
         const [offer, need] = a.side === "offering" ? [a, b] : [b, a];
-        if (findRequest(requests, offer.id, need.id)) return; // already requested or accepted
+        if (findRequest(requests, offer.id, need.id)) return;
+
         const request: DealRequest = {
           id: uid("r"),
           offerListingId: offer.id,
@@ -124,9 +126,8 @@ export const useStore = create<Store>()(
             need.status !== "open" ||
             tonnes <= 0
           )
-            return { requests: decide({ status: "declined" }) }; // nothing left to commit
+            return { requests: decide({ status: "declined" }) };
 
-          // Commit the tonnes, fill any listing that is now used up, and decline other pending requests on it.
           result = tonnes;
           const accepted = decide({ status: "accepted", tonnes });
           const filled = new Set(
@@ -149,18 +150,15 @@ export const useStore = create<Store>()(
         return result;
       },
 
-      // Back to the seed data; stays signed in so a demo can restart in place.
       reset: () => set({ listings: SEED_LISTINGS, requests: SEED_REQUESTS }),
     }),
     { name: "ouro:v3" },
   ),
 );
 
-// Small helpers for screens
 export const getFactory = (id: string | null) =>
   FACTORIES.find((f) => f.id === id) ?? null;
 
-/** The live (not declined) request between two listings, if any. */
 export const findRequest = (
   requests: DealRequest[],
   aListingId: string,
@@ -173,7 +171,6 @@ export const findRequest = (
         (r.offerListingId === bListingId && r.needListingId === aListingId)),
   );
 
-/** Pending requests from other factories, waiting on this factory to accept or decline. */
 export function getIncoming(
   listings: Listing[],
   requests: DealRequest[],

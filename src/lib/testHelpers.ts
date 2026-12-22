@@ -1,9 +1,6 @@
 import type { DealRequest, Factory, Listing, MatchResult } from "../types";
 import { MATERIALS, TRANSPORT } from "../data/materials";
 
-// Factories sit on the equator, so road distance between lng 0 and lng X
-// is exactly X * (km per degree) * roadFactor. This lets us place a partner
-// at a chosen road distance.
 export const KM_PER_LNG_DEGREE =
   ((6371 * Math.PI) / 180) * TRANSPORT.roadFactor;
 
@@ -40,9 +37,8 @@ export const factorOf = (
   key: "quantity" | "distance" | "condition" | "savings",
 ) => m.factors.find((f) => f.key === key)!;
 
-/* Worked example (wood, 6 t/month, 40 km road distance) */
 export const WOOD = MATERIALS.wood;
-export const A = factory("A", 0); // seller
-export const B = factory("B", 40); // buyer, 40 km away
+export const A = factory("A", 0);
+export const B = factory("B", 40);
 export const offer = listing({ id: "o1", factoryId: "A", side: "offering" });
 export const need = listing({ id: "n1", factoryId: "B", side: "needing" });

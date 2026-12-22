@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-/** An open ring that closes into a full loop, then shows a check mark. */
 export function ClosingRing({ size = 96 }: { size?: number }) {
   const r = 40;
   const c = 2 * Math.PI * r;

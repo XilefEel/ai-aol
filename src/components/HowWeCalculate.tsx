@@ -7,11 +7,11 @@ import {
 } from "../data/materials";
 import { formatRp } from "../lib/format";
 
-/** Rendered from data/materials.ts, so what is shown always matches what is calculated. */
 export function HowWeCalculate() {
   const th =
     "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted";
   const td = "px-3 py-2 whitespace-nowrap";
+
   return (
     <section className="rounded-lg border border-line bg-paper p-6">
       <h2 className="text-2xl font-bold">How we calculate this</h2>

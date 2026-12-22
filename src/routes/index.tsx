@@ -23,7 +23,6 @@ type Action = {
   | { to: "/matches/$listingId"; listingId: string }
 );
 
-/** The other factory in a request or deal, and which side the current factory is on. */
 function partnerOf(
   request: DealRequest,
   listings: Listing[],
@@ -97,7 +96,7 @@ function Home() {
       })),
     [openListings, listings, requests],
   );
-  // All of this factory's accepted deals, newest first. The tile counts these; the list shows the latest few.
+
   const myDeals = useMemo(
     () =>
       summary.deals

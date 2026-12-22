@@ -21,6 +21,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
       >
         {listing.side === "offering" ? "Offering" : "Needing"}
       </span>
+
       <div className="min-w-48 flex-1">
         <MaterialTag material={listing.material} />
         <div className="text-sm text-muted">
@@ -30,6 +31,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
           · {listing.condition}
         </div>
       </div>
+
       {open ? (
         <div className="flex items-center gap-3 text-sm">
           <Link
@@ -39,6 +41,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
           >
             See matches
           </Link>
+
           {confirming ? (
             <span className="flex items-center gap-2">
               <button
@@ -47,6 +50,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
               >
                 Close it
               </button>
+
               <button
                 onClick={() => setConfirming(false)}
                 className="text-muted underline"

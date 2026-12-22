@@ -4,7 +4,6 @@ const reducedMotion = () =>
   typeof window !== "undefined" &&
   !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-/** Counts from one number to another. With reduced motion on, it shows the final number straight away. */
 export function CountUp({
   from,
   to,
@@ -27,7 +26,7 @@ export function CountUp({
     const t0 = performance.now();
     const tick = (now: number) => {
       const p = Math.min(1, (now - t0) / duration);
-      setV(from + (to - from) * (1 - Math.pow(1 - p, 3))); // ease out
+      setV(from + (to - from) * (1 - Math.pow(1 - p, 3)));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);

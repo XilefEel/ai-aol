@@ -1,7 +1,7 @@
 import { test, expect } from "vitest";
 import type { Factory, Listing } from "../types";
 import { TRANSPORT } from "../data/materials";
-import { findMatches, conditionOk } from "./matching"; // adjust if named differently
+import { findMatches, conditionOk } from "./matching";
 import { A, B, factory, listing, request, offer, need } from "./testHelpers";
 
 const run = (src: Listing, others: Listing[], fs: Factory[]) =>
