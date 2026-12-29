@@ -27,7 +27,6 @@ export function MatchRow({
   const f = match.partnerFactory;
 
   let action: React.ReactNode;
-
   if (!req) {
     action = (
       <button
@@ -77,7 +76,7 @@ export function MatchRow({
           </div>
 
           <div className="mt-1 text-sm">
-            You save{" "}
+            Estimated: you save{" "}
             <span className="rounded bg-signal/40 px-1.5 font-semibold">
               {formatRp(myGain)}
             </span>{" "}

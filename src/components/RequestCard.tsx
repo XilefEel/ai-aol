@@ -55,7 +55,7 @@ export function RequestCard({
           </div>
 
           <div className="mt-1 text-sm">
-            {e.tonnes} t/month · you save{" "}
+            {e.tonnes} t/month · estimated saving for you{" "}
             <span className="rounded bg-signal/40 px-1.5 font-semibold">
               {formatRp(mine)}
             </span>{" "}

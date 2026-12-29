@@ -33,7 +33,7 @@ function SignIn() {
       return;
     }
     signIn(factory.id);
-    navigate({ to: "/" });
+    navigate({ to: "/dashboard" });
   };
 
   return (

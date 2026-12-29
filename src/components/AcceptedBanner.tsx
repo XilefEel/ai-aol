@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import type { Totals } from "../lib/calculations";
 import { formatCo2, formatRp, formatTonnes } from "../lib/format";
 import { ClosingRing } from "./ClosingRing";
 import { CountUp } from "./CountUp";
@@ -9,8 +8,8 @@ export interface Celebration {
   partner: string;
   material: string;
   tonnesPerMonth: number;
-  before: Totals;
-  after: Totals;
+  savingsPerMonth: number;
+  co2KgPerMonth: number;
 }
 
 export function AcceptedBanner({
@@ -22,6 +21,7 @@ export function AcceptedBanner({
 }) {
   const stat = "font-display text-3xl font-bold leading-none";
   const label = "text-xs font-semibold uppercase tracking-wide text-muted";
+
   return (
     <div
       role="status"
@@ -41,44 +41,35 @@ export function AcceptedBanner({
 
         <div className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
-            <div className={label}>Tonnes per year</div>
+            <div className={label}>Diverted per month</div>
             <div className={stat}>
-              <CountUp
-                from={c.before.tonnes}
-                to={c.after.tonnes}
-                format={formatTonnes}
-              />
+              <CountUp from={0} to={c.tonnesPerMonth} format={formatTonnes} />
             </div>
           </div>
 
           <div>
-            <div className={label}>Rp saved per year</div>
+            <div className={label}>You save per month</div>
             <div className={stat}>
               <span className="rounded bg-signal/40 px-1">
-                <CountUp
-                  from={c.before.rpSaved}
-                  to={c.after.rpSaved}
-                  format={formatRp}
-                />
+                <CountUp from={0} to={c.savingsPerMonth} format={formatRp} />
               </span>
             </div>
           </div>
 
           <div>
-            <div className={label}>CO₂ avoided per year</div>
+            <div className={label}>CO₂ avoided per month</div>
             <div className={stat}>
-              <CountUp
-                from={c.before.co2Kg}
-                to={c.after.co2Kg}
-                format={formatCo2}
-              />
+              <CountUp from={0} to={c.co2KgPerMonth} format={formatCo2} />
             </div>
           </div>
         </div>
 
         <div className="mt-4 flex items-center gap-4 text-sm">
-          <Link to="/impact" className="font-semibold text-loop-dark underline">
-            See the full impact
+          <Link
+            to="/dashboard"
+            className="font-semibold text-loop-dark underline"
+          >
+            Back to dashboard
           </Link>
 
           <button

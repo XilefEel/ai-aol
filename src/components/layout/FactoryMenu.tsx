@@ -1,11 +1,10 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { getFactory, useStore } from "../../store/store";
 
 export function FactoryMenu() {
   const factory = getFactory(useStore((s) => s.currentFactoryId));
-  const reset = useStore((s) => s.reset);
-  const [confirming, setConfirming] = useState(false);
+  const signOut = useStore((s) => s.signOut);
+  const navigate = useNavigate();
   if (!factory) return null;
 
   return (
@@ -19,38 +18,18 @@ export function FactoryMenu() {
         to="/signin"
         className="rounded-md bg-ink px-3 py-1.5 font-medium text-paper hover:bg-loop-dark"
       >
-        Switch factory
+        Switch account
       </Link>
 
-      {confirming ? (
-        <span className="flex items-center gap-2">
-          <span className="text-muted">Reset demo data?</span>
-
-          <button
-            className="rounded-md bg-alert px-2 py-1 font-medium text-paper"
-            onClick={() => {
-              reset();
-              setConfirming(false);
-            }}
-          >
-            Reset
-          </button>
-
-          <button
-            className="px-2 py-1 text-muted underline"
-            onClick={() => setConfirming(false)}
-          >
-            Cancel
-          </button>
-        </span>
-      ) : (
-        <button
-          className="text-muted underline hover:text-ink"
-          onClick={() => setConfirming(true)}
-        >
-          Reset
-        </button>
-      )}
+      <button
+        className="text-muted underline hover:text-ink"
+        onClick={() => {
+          signOut();
+          navigate({ to: "/signin" });
+        }}
+      >
+        Sign out
+      </button>
     </div>
   );
 }

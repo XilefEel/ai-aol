@@ -3,6 +3,7 @@ import type { MaterialId } from "../types";
 
 export function MaterialTag({ material }: { material: MaterialId }) {
   const m = MATERIALS[material];
+
   return (
     <span className="inline-flex items-center gap-1.5 text-sm font-medium">
       <span

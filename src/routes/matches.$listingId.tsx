@@ -50,6 +50,18 @@ function Matches() {
   return (
     <section>
       <h1 className="text-3xl font-bold">Matches</h1>
+      <p className="mt-1 text-sm text-muted">
+        Savings and CO₂ are estimates based on assumed prices and emission
+        factors.{" "}
+        <Link
+          to="/impact"
+          hash="method"
+          className="font-semibold text-loop-dark underline"
+        >
+          How we estimate
+        </Link>
+      </p>
+
       <div
         className="mt-4 flex flex-wrap gap-2"
         role="tablist"

@@ -13,7 +13,10 @@ export function HowWeCalculate() {
   const td = "px-3 py-2 whitespace-nowrap";
 
   return (
-    <section className="rounded-lg border border-line bg-paper p-6">
+    <section
+      id="method"
+      className="scroll-mt-6 rounded-lg border border-line bg-paper p-6"
+    >
       <h2 className="text-2xl font-bold">How we calculate this</h2>
       <p className="mt-2 rounded-md bg-signal/40 px-3 py-2 text-sm font-medium">
         {ASSUMPTION_NOTE}

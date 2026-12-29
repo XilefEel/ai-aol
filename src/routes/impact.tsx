@@ -40,10 +40,11 @@ function Impact() {
     <section className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-bold">Impact</h1>
+          <h1 className="text-3xl font-bold">Ouro platform impact</h1>
           <p className="mt-1 text-muted">
-            Counted from accepted matches only. Savings are after Ouro's fee.
-            Illustrative assumptions, not measured data.
+            Across all factories on Ouro, counted from accepted matches only.
+            Savings are after Ouro's fee. Illustrative assumptions, not measured
+            data.
           </p>
         </div>
         <div
@@ -76,27 +77,21 @@ function Impact() {
               <div className="text-sm font-semibold text-muted">
                 Tonnes diverted from disposal
               </div>
-
               <div className={big}>{formatTonnes(totals.tonnes)}</div>
             </div>
-
             <div className={stat}>
               <div className="text-sm font-semibold text-muted">Rp saved</div>
-
               <div className={`${big}`}>
                 <span className="rounded bg-signal/40 px-1.5">
                   {formatRp(totals.rpSaved)}
                 </span>
               </div>
             </div>
-
             <div className={stat}>
               <div className="text-sm font-semibold text-muted">
                 CO₂ avoided
               </div>
-
               <div className={big}>{formatCo2(totals.co2Kg)}</div>
-
               <div className="mt-2 text-sm text-muted">
                 Over a year, about the emissions of{" "}
                 {Math.round(summary.carsEquivalent).toLocaleString("id-ID")}{" "}
@@ -109,7 +104,6 @@ function Impact() {
             <span className="rounded-full border border-ink px-3 py-1">
               SDG 12 · Responsible consumption and production
             </span>
-
             <span className="rounded-full border border-ink px-3 py-1">
               SDG 13 · Climate action
             </span>
@@ -119,7 +113,6 @@ function Impact() {
             <h2 className="text-xl font-semibold">
               Tonnes diverted by material
             </h2>
-
             <p className="mb-3 text-sm text-muted">
               Per {period}. Hover a bar for savings and CO₂.
             </p>
@@ -128,7 +121,6 @@ function Impact() {
 
           <div>
             <h2 className="text-xl font-semibold">Accepted deals</h2>
-
             <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-paper">
               {summary.deals.map((d) => (
                 <li
@@ -139,12 +131,10 @@ function Impact() {
                     {name(d.request.offerListingId)} →{" "}
                     {name(d.request.needListingId)}
                   </span>
-
                   <span className="text-muted">
                     {MATERIALS[d.material].name} ·{" "}
                     {formatTonnes(d.economics.tonnes)}/month
                   </span>
-
                   <span className="font-semibold">
                     {formatRp(d.economics.totalSavings)}/month
                   </span>

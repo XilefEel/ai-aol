@@ -6,8 +6,10 @@ import { ListingCard } from "../components/ListingCard";
 import { RequestCard } from "../components/RequestCard";
 import { FACTORIES } from "../data/factories";
 import { MATERIALS } from "../data/materials";
-import { impactSummary } from "../lib/calculations";
-import { getIncoming, useStore } from "../store/store";
+import { dealEconomics } from "../lib/calculations";
+import { commitTonnes } from "../lib/capacity";
+import { distanceKm } from "../lib/distance";
+import { getFactory, getIncoming, useStore } from "../store/store";
 import type { DealRequest } from "../types";
 
 export const Route = createFileRoute("/listings")({ component: Listings });
@@ -28,6 +30,7 @@ function Listings() {
   const mine = listings
     .filter((l) => l.factoryId === factoryId)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
   const mineIds = new Set(mine.map((l) => l.id));
   const incoming = getIncoming(listings, requests, factoryId);
   const incomingIds = new Set(incoming.map((r) => r.id));
@@ -50,29 +53,30 @@ function Listings() {
   function accept(r: DealRequest) {
     const offer = listings.find((l) => l.id === r.offerListingId);
     const need = listings.find((l) => l.id === r.needListingId);
-    if (!offer || !need) return;
+    const me = getFactory(factoryId);
+    if (!offer || !need || !me) return;
 
-    const before = impactSummary(requests, listings, FACTORIES).annual;
-    const tonnes = respond(r.id, "accepted");
-    if (tonnes === null) return;
+    const tonnes = commitTonnes(offer, need, requests);
+    if (tonnes <= 0) return;
 
-    const state = useStore.getState();
-    const after = impactSummary(
-      state.requests,
-      state.listings,
-      FACTORIES,
-    ).annual;
+    const iAmSeller = mineIds.has(offer.id);
+    const partner = iAmSeller ? need : offer;
+    const partnerFactory = FACTORIES.find((f) => f.id === partner.factoryId);
+    const e = dealEconomics(
+      MATERIALS[offer.material],
+      tonnes,
+      tonnes,
+      partnerFactory ? distanceKm(me, partnerFactory) : 0,
+    );
 
-    const partner = mineIds.has(offer.id) ? need : offer;
+    respond(r.id, "accepted");
     setDone({
       id: r.id,
-      partner:
-        FACTORIES.find((f) => f.id === partner.factoryId)?.name ??
-        "your partner",
+      partner: partnerFactory?.name ?? "your partner",
       material: MATERIALS[offer.material].name,
       tonnesPerMonth: tonnes,
-      before,
-      after,
+      savingsPerMonth: iAmSeller ? e.sellerSavings : e.buyerSavings,
+      co2KgPerMonth: e.co2Avoided,
     });
   }
 
