@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { useStore } from "../store/store";
-import type { Listing } from "../types";
-import { MaterialTag } from "./MaterialTag";
-import { remainingTonnes } from "../lib/capacity";
+import { useStore } from "../../store/store";
+import type { Listing } from "../../types";
+import { MaterialTag } from "../../components/ui/MaterialTag";
+import { remainingTonnes } from "../../lib/capacity";
 
 export function ListingCard({ listing }: { listing: Listing }) {
   const closeListing = useStore((s) => s.closeListing);

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { LoopVisual } from "../components/LoopVisual";
+import { LoopVisual } from "../features/impact/LoopVisual";
 import { FACTORIES } from "../data/factories";
 import { PLATFORM_FEE_RATE } from "../data/materials";
 import { impactSummary } from "../lib/calculations";

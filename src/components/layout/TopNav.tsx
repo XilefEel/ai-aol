@@ -4,12 +4,11 @@ import { FactoryMenu } from "./FactoryMenu";
 import { Logo } from "./Logo";
 
 const NAV: {
-  to: "/dashboard" | "/matches" | "/post" | "/listings";
+  to: "/dashboard" | "/matches" | "/listings";
   label: string;
 }[] = [
   { to: "/dashboard", label: "Dashboard" },
   { to: "/matches", label: "Matches" },
-  { to: "/post", label: "Post a listing" },
   { to: "/listings", label: "My listings" },
 ];
 

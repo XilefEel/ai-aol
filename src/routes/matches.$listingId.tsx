@@ -1,12 +1,12 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { EmptyState } from "../components/EmptyState";
-import { MatchRow } from "../components/MatchRow";
-import { MaterialTag } from "../components/MaterialTag";
+import { EmptyState } from "../components/ui/EmptyState";
+import { MaterialTag } from "../components/ui/MaterialTag";
 import { FACTORIES } from "../data/factories";
 import { findMatches, noMatchHint } from "../lib/matching";
 import { useStore } from "../store/store";
 import type { ExcludedCandidate, Listing } from "../types";
+import { MatchRow } from "../features/matching/MatchRow";
 
 export const Route = createFileRoute("/matches/$listingId")({
   component: Matches,
@@ -74,7 +74,7 @@ function Matches() {
             params={{ listingId: l.id }}
             className="rounded-md border border-line bg-paper px-3 py-2 text-sm hover:border-ink"
             activeProps={{
-              className: "border-ink bg-ink text-paper hover:border-ink",
+              className: "border-ink bg-ink hover:border-ink",
             }}
           >
             {l.side === "offering" ? "Offering" : "Needing"} {l.tonnesPerMonth}{" "}

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { MatchRing } from "../components/MatchRing";
-import { MaterialTag } from "../components/MaterialTag";
+import { MatchRing } from "../features/matching/MatchRing";
+import { MaterialTag } from "../components/ui/MaterialTag";
 import { FACTORIES } from "../data/factories";
 import { MATERIALS } from "../data/materials";
 import { impactSummary } from "../lib/calculations";

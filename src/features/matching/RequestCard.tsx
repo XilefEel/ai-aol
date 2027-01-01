@@ -1,11 +1,11 @@
-import { FACTORIES } from "../data/factories";
-import { MATERIALS } from "../data/materials";
-import { dealEconomics } from "../lib/calculations";
-import { remainingTonnes } from "../lib/capacity";
-import { distanceKm } from "../lib/distance";
-import { formatCo2, formatKm, formatRp } from "../lib/format";
-import { getFactory, useStore } from "../store/store";
-import type { DealRequest } from "../types";
+import { FACTORIES } from "../../data/factories";
+import { MATERIALS } from "../../data/materials";
+import { dealEconomics } from "../../lib/calculations";
+import { remainingTonnes } from "../../lib/capacity";
+import { distanceKm } from "../../lib/distance";
+import { formatKm, formatRp, formatCo2 } from "../../lib/format";
+import { getFactory, useStore } from "../../store/store";
+import type { DealRequest } from "../../types";
 
 export function RequestCard({
   request,

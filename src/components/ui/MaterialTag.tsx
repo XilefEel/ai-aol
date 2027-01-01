@@ -1,5 +1,5 @@
-import { MATERIALS } from "../data/materials";
-import type { MaterialId } from "../types";
+import { MATERIALS } from "../../data/materials";
+import type { MaterialId } from "../../types";
 
 export function MaterialTag({ material }: { material: MaterialId }) {
   const m = MATERIALS[material];

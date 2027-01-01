@@ -39,9 +39,8 @@ function Post() {
     navigate({ to: "/matches/$listingId", params: { listingId: listing.id } });
   }
 
-  const label = "block text-sm font-semibold";
   return (
-    <section className="max-w-xl">
+    <section className="mx-auto max-w-xl">
       <h1 className="text-3xl font-bold">Post a listing</h1>
       <p className="mt-1 text-muted">
         Tell Ouro what you have or what you need. You will see ranked partners
@@ -53,7 +52,7 @@ function Post() {
         className="mt-6 space-y-6 rounded-lg border border-line bg-paper p-6"
       >
         <div>
-          <span className={label}>I am</span>
+          <span className="block text-sm font-semibold">I am</span>
           <div
             className="mt-2 grid grid-cols-2 gap-2"
             role="radiogroup"
@@ -75,7 +74,7 @@ function Post() {
         </div>
 
         <div>
-          <label htmlFor="material" className={label}>
+          <label htmlFor="material" className="block text-sm font-semibold">
             Material
           </label>
           <select
@@ -93,7 +92,7 @@ function Post() {
         </div>
 
         <div>
-          <label htmlFor="tonnes" className={label}>
+          <label htmlFor="tonnes" className="block text-sm font-semibold">
             Tonnes per month
           </label>
           <input
@@ -115,7 +114,7 @@ function Post() {
         </div>
 
         <div>
-          <span className={label}>
+          <span className="block text-sm font-semibold">
             {side === "offering"
               ? "Condition of what you offer"
               : "Minimum condition you accept"}

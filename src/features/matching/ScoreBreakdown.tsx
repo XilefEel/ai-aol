@@ -1,4 +1,4 @@
-import type { FactorScore } from "../types";
+import type { FactorScore } from "../../types";
 
 export function ScoreBreakdown({ factors }: { factors: FactorScore[] }) {
   return (

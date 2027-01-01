@@ -1,11 +1,11 @@
 import {
   ASSUMPTION_NOTE,
-  CO2_PER_CAR_YEAR_KG,
-  MATERIAL_LIST,
   PLATFORM_FEE_RATE,
   TRANSPORT,
-} from "../data/materials";
-import { formatRp } from "../lib/format";
+  MATERIAL_LIST,
+  CO2_PER_CAR_YEAR_KG,
+} from "../../data/materials";
+import { formatRp } from "../../lib/format";
 
 export function HowWeCalculate() {
   const th =

@@ -1,9 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { AcceptedBanner, type Celebration } from "../components/AcceptedBanner";
-import { EmptyState } from "../components/EmptyState";
-import { ListingCard } from "../components/ListingCard";
-import { RequestCard } from "../components/RequestCard";
+import { EmptyState } from "../components/ui/EmptyState";
 import { FACTORIES } from "../data/factories";
 import { MATERIALS } from "../data/materials";
 import { dealEconomics } from "../lib/calculations";
@@ -11,6 +8,12 @@ import { commitTonnes } from "../lib/capacity";
 import { distanceKm } from "../lib/distance";
 import { getFactory, getIncoming, useStore } from "../store/store";
 import type { DealRequest } from "../types";
+import { ListingCard } from "../features/listings/ListingCard";
+import {
+  type Celebration,
+  AcceptedBanner,
+} from "../features/matching/AcceptedBanner";
+import { RequestCard } from "../features/matching/RequestCard";
 
 export const Route = createFileRoute("/listings")({ component: Listings });
 

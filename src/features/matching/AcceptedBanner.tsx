@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { formatCo2, formatRp, formatTonnes } from "../lib/format";
-import { ClosingRing } from "./ClosingRing";
-import { CountUp } from "./CountUp";
+import { CountUp } from "../../components/ui/CountUp";
+import { formatTonnes, formatRp, formatCo2 } from "../../lib/format";
+import { ClosingRing } from "../impact/ClosingRing";
 
 export interface Celebration {
   id: string;

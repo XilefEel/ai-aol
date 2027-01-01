@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { EmptyState } from "../components/EmptyState";
-import { HowWeCalculate } from "../components/HowWeCalculate";
-import { ImpactChart } from "../components/ImpactChart";
+import { EmptyState } from "../components/ui/EmptyState";
 import { FACTORIES } from "../data/factories";
 import { MATERIALS, MONTHS_PER_YEAR } from "../data/materials";
 import { impactSummary } from "../lib/calculations";
 import { formatCo2, formatRp, formatTonnes } from "../lib/format";
 import { useStore } from "../store/store";
+import { HowWeCalculate } from "../features/impact/HowWeCalculate";
+import { ImpactChart } from "../features/impact/ImpactChart";
 
 export const Route = createFileRoute("/impact")({ component: Impact });
 

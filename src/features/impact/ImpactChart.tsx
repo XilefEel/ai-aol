@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { formatCo2, formatRp } from "../lib/format";
+import { formatCo2, formatRp } from "../../lib/format";
 
 export interface ChartRow {
   name: string;
